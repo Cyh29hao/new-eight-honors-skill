@@ -147,6 +147,12 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertTrue(self.rules.read_text(encoding="utf-8").startswith("My project rules\n"))
         self.assertIn("用自然直白的话说明结果和建议", self.rules.read_text(encoding="utf-8"))
 
+    def test_default_folded_and_existing_full_stays_full(self):
+        fresh = self.install()
+        self.assertEqual(fresh["preferences"]["report_mode"], "folded")
+        self.install(report_mode="full")
+        self.assertEqual(self.install()["preferences"]["report_mode"], "full")
+
     def test_folded_report_only_changes_report_and_survives_upgrade(self):
         self.rules.write_text("Keep this project rule.\n", encoding="utf-8")
         self.install(quota_mode="off", report_mode="milestones", tone="neutral")
@@ -156,7 +162,7 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertEqual(changed["preferences"]["tone"], "neutral")
         text = self.rules.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("Keep this project rule.\n"))
-        self.assertIn("支持时折叠，否则简写", text)
+        self.assertIn("支持时折叠，否则不附", text)
         self.assertFalse(self.install()["changed"])
 
     def test_preferences_dry_run_reports_choices_and_keeps_every_byte(self):
@@ -172,7 +178,7 @@ class ProjectInstallTests(unittest.TestCase):
         self.install()
         text = self.rules.read_text(encoding="utf-8")
         text = text.replace("`quota_mode=auto`", "`quota_mode=api`")
-        text = text.replace("`report_mode=full`", "`report_mode=concise`")
+        text = text.replace("`report_mode=folded`", "`report_mode=concise`")
         text = text.replace("`tone=direct`", "`tone=neutral`")
         text = text.replace("五小时等效余量 30%", "五小时等效余量 11%")
         self.rules.write_text(text, encoding="utf-8")

@@ -12,7 +12,7 @@
 
 八条题意：明确成效、查证求实、择优复用、独立判断、实物验收、有据续作、及时收敛、主动汇报。不要把八条变成每件事都得填的表。
 
-**工作报告附录：** A 无八条 / B 文末折叠，不能折叠则简写 / C 文末详细。当前选择：____（填 A、B 或 C；没选过才推荐 A，不覆盖已有选择）。
+**工作报告附录：** A 无八条 / B 文末折叠，不支持则不附 / C 文末详细。当前选择：____（填 A、B 或 C；没选过才推荐 A，不覆盖已有选择）。
 
 ## English fallback
 
@@ -24,4 +24,4 @@ Carry feedback forward when it applies to later work, only in the right scope. K
 
 For longer work, report progress that changes what they need to know. Distinguish a draft, a pending decision, a scheduled follow-up, and something actually completed. The eight: aim for the real result; check key facts; reuse good work; make routine decisions; review as a first-time user; leave a handoff; stop when more effort won't help; give clear updates.
 
-Appendix: A none; B at the end, collapsed if supported, otherwise brief; C detailed at the end. Chosen mode: ____ (fill A, B or C; recommend A only if there is no existing choice).
+Appendix: A none; B at the end, collapsed if supported, otherwise omit it; C detailed at the end. Chosen mode: ____ (fill A, B or C; recommend A only if there is no existing choice).

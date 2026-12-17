@@ -11,32 +11,32 @@
 先选一个已经存在的测试项目。在本仓库的已审查 checkout 根目录打开终端，查看 [`scripts/install.py`](../scripts/install.py)，再把下方的示例路径换成目标项目：
 
 ```sh
-python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode milestones --tone neutral --dry-run
+python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode folded --tone neutral --dry-run
 ```
 
 预览只列要操作的项目、skill 目录、规则位置和明确选择的偏好，不提供逐行 diff。此时不写入；范围与偏好确认后，用完全相同的参数去掉 `--dry-run`：
 
 ```sh
-python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode milestones --tone neutral
+python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode folded --tone neutral
 ```
 
-例子选了自动识别接入、阶段汇报、中性语气。若使用 API 或中转，两行都把 `--quota-mode auto` 替换为 `--quota-mode api`；偏好也应在两行同步替换。Python 3.9+，无需额外库；本地来源不下载代码。只有 `python3` 的环境就替换命令名。
+例子选了自动识别接入、文末折叠、中性语气。若使用 API 或中转，两行都把 `--quota-mode auto` 替换为 `--quota-mode api`；偏好也应在两行同步替换。Python 3.9+，无需额外库；本地来源不下载代码。只有 `python3` 的环境就替换命令名。
 
 ## 先选习惯，再装规则
 
-Agent 代装按 [新安装入口](../INSTALL.md) 只问正文末尾是否附八条，并确认写入范围。以前选的额度和语气继续沿用。手工向导用`--configure`，脚本化安装用下面的参数。去掉`--configure`且未传偏好时，新安装采用作者默认，已有安装保留原选择。
+Agent 代装按 [新安装入口](../INSTALL.md) 核对项目范围；新装 Codex 默认文末折叠，用户想改时才询问报告样式。以前选的额度和语气继续沿用。手工向导用`--configure`，脚本化安装用下面的参数。去掉`--configure`且未传偏好时，新安装采用作者默认，已有安装保留原选择。
 
 | 参数 | 选项与默认 |
 | --- | --- |
 | `--quota-mode` | `auto`（默认）、`subscription`、`api`、`off` |
-| `--report-mode` | `full`（兼容旧安装默认：每份报告八条）、`milestones`（旧选择：阶段/最终八条）、`concise`（不附八条）、`folded`（文末折叠或简写） |
+| `--report-mode` | `full`（文末完整八条，兼容旧选择）、`milestones`（旧选择：阶段/最终八条）、`concise`（不附八条）、`folded`（新装默认，文末折叠；不支持就不附） |
 | `--tone` | `direct`（默认：直接有主见）、`neutral`（中性平实）；都少免责、主动给建议 |
 | `--five-hour-closeout-percent` | 五小时等效余量预留线，默认30；按min(五小时%, 周%×6)判断，用户选10时传10 |
 
 例如已克隆后在项目安装API、轻量汇报模式：
 
 ```sh
-python path/to/new-eight-honors-skill/scripts/install.py --source path/to/new-eight-honors-skill --project path/to/project --quota-mode api --report-mode milestones --tone direct
+python path/to/new-eight-honors-skill/scripts/install.py --source path/to/new-eight-honors-skill --project path/to/project --quota-mode api --report-mode folded --tone direct
 ```
 
 选择写在项目`AGENTS.md`专属块末尾的“本项目选择”，优先于通用默认。可直接改可见的`quota_mode`、`report_mode`、`tone`与预留线，或让Agent带参数更新；普通升级保留选择，显式参数只覆盖对应项。安装后读回选择，验证规则确实写进了正确的项目；不把一次试跑当成长期习惯已生效。

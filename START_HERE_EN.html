@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>New Eight Honors · A first draft you’d actually use</title>
+<title>New Eight Honors · I don’t want to manage my AI</title>
 <style>
-:root{--paper:#f6f3e8;--ink:#20211c;--blue:#2f49e8;--deep:#263bc2;--hi:#d9fa58;--line:#2f3028;--muted:#555447;font-family:system-ui,"Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+:root{--paper:#f6f3e8;--ink:#20211c;--blue:#bc3026;--deep:#86241d;--hi:#ecd7bc;--line:#2f3028;--muted:#555447;font-family:system-ui,"Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0}
 main{width:min(1050px,calc(100% - 40px));margin:0 auto}
@@ -38,17 +38,17 @@ footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;font:7
 <main>
 <header class="top"><span class="marker">NEW EIGHT HONORS / .SKILL</span><nav aria-label="More"><a href="README_EN.md">README source</a><a lang="zh-CN" href="START_HERE.html">中文</a></nav></header>
 <h1 class="sr">A first draft you’d actually use.</h1>
-<picture><source media="(max-width:600px)" srcset="assets/manifesto-en-mobile.png"><img class="poster" src="assets/manifesto-en.png" alt="" width="1120" height="398"></picture>
+<picture><source media="(max-width:600px)" srcset="assets/editorial-en-mobile.png"><img class="poster" src="assets/editorial-en.png" alt="" width="1080" height="440"></picture>
 <div class="lead"><p>You asked for one thing. Now you’re finding the old draft, rearranging the new one, and explaining what you meant last time. Keep the Dot or Codex you already use. Give it a better way to learn how you work.</p></div>
 <section class="install" aria-labelledby="install-title">
 <h2 id="install-title">Paste this into your agent</h2>
 <div class="copy-row">
 <label for="install-line" class="sr">Installation prompt</label>
-<textarea id="install-line" rows="3" readonly spellcheck="false">Install and enable New Eight Honors from https://github.com/Cyh29hao/new-eight-honors-skill . Read INSTALL.md and follow the instructions for the assistant I’m using.</textarea>
+<textarea id="install-line" rows="3" readonly spellcheck="false">Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill .</textarea>
 <button type="button" id="copy">Copy prompt</button>
 </div>
 <p class="status" role="status" id="status"></p><p class="small" id="local-note" hidden></p>
-<p class="small">Your assistant explains where it can save the rules and asks how you want reports to end. Then give it the next task as usual.</p>
+<p class="small">Dot: only this conversation, no settings changed. Codex: install into the current project, with a folded appendix by default.</p>
 <details class="small"><summary>Can’t read this folder?</summary><p>Give your assistant the <a href="INSTALL.md">install guide</a> and <a href="references/personal-agent.md#english-fallback">short personal rules</a> from this folder. Pasting the short rules into a chat also works for a trial; that alone does not install them for future sessions.</p></details>
 </section>
 <div class="routes">
@@ -65,7 +65,7 @@ if (location.protocol === 'file:') {
   const path = decodeURIComponent(guide.pathname);
   const windows = /^\/[a-z]:\//i.test(path);
   const local = guide.hostname ? guide.href : (windows ? path.slice(1).replaceAll('/', '\\') : path);
-  field.value = 'Install and enable New Eight Honors using the local instructions at "' + local + '". Use the section for my assistant. Do not publish any files.';
+  field.value = 'Enable New Eight Honors using the local instructions at "' + local + '". Use the section for my assistant. Do not publish any files.';
   const localNote = document.getElementById('local-note');
   localNote.textContent = 'You opened a local copy. The prompt points to this folder, so your assistant needs access to it.';
   localNote.hidden = false;

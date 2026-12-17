@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+<title id="title">我不想当 AI 的项目经理。</title>
+<desc id="desc">暖白纸上的黑色铅字，红笔划掉旁边一张退回的稿件。</desc>
+<rect width="1080" height="440" fill="#f3eee2"/>
+<path d="M0 0h1080v11H0z" fill="#22231d"/>
+<path d="M52 92H1028M52 365H1028" stroke="#22231d" stroke-width="1.5"/>
+<g transform="rotate(7 929 155)">
+<path d="M858 116h138v95H858z" fill="#e4ddcf" stroke="#746f61" stroke-width="1"/>
+<path d="M850 108h138v95H850z" fill="#f8f3e7" stroke="#262720" stroke-width="1.25"/>
+<path d="M864 137h111m-111 24h111" stroke="#b5ad9a" stroke-width="0.8"/>
+<g fill="#2c2d26" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-weight="700" font-size="16">
+<text x="865" y="131">找旧稿</text>
+<text x="865" y="155">催进度</text>
+<text x="865" y="180">自己收尾</text>
+</g>
+<path d="M859 174c36-11 69-5 119-52m-108 0c33 19 67 38 102 62" fill="none" stroke="#bc3026" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<path d="M52 326c190 9 425 3 659-9l-2 5c-233 11-486 22-657 10z" fill="#bc3026"/>
+<g fill="#22231d" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<text x="52" y="61" font-size="31" font-weight="700" letter-spacing="0">新八荣八耻</text>
+<text x="1028" y="61" text-anchor="end" font-family="'Courier New',monospace" font-size="20" font-weight="700">WORK NOTES   /   01—08</text>
+<text x="52" y="210" font-size="122" font-weight="800">我不想当</text>
+<text x="49" y="313" font-size="96" font-weight="800">AI 的项目经理。</text>
+<text x="52" y="405" font-size="23" font-weight="700">给 Dot 和 Codex 的做事约定</text>
+<text x="1028" y="405" text-anchor="end" font-family="'Courier New',monospace" fill="#ab3027" font-size="23" font-weight="700">.skill</text>
+</g>
+</svg>

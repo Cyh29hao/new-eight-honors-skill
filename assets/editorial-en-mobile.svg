@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="405" viewBox="0 0 620 405" role="img" aria-labelledby="title desc">
+<title id="title">I don't want to manage my AI.</title>
+<desc id="desc">A typographic manifesto with a red pencil correction on warm paper.</desc>
+<rect width="620" height="405" fill="#f3eee2"/>
+<path d="M0 0h620v11H0z" fill="#22231d"/>
+<path d="M30 70H590M30 330H590" stroke="#22231d" stroke-width="1.5"/>
+
+<path d="M30 274c130 9 272 4 527-3l-1 4c-178 10-392 13-526 5z" fill="#bc3026"/>
+<g fill="#22231d" font-family="Arial,sans-serif">
+<text x="30" y="49" font-size="25" font-weight="700" letter-spacing="1">NEW EIGHT HONORS</text>
+<text x="590" y="49" text-anchor="end" font-family="'Courier New',monospace" font-size="17" font-weight="700">DOT / CODEX</text>
+<text x="30" y="174" font-size="79" font-weight="800">I don't want to</text>
+<text x="27" y="265" font-size="61" font-weight="800">manage my AI.</text>
+<text x="30" y="370" font-size="19" font-weight="700">WORKING AGREEMENTS FOR DOT AND CODEX</text>
+<text x="590" y="370" text-anchor="end" font-family="'Courier New',monospace" fill="#ab3027" font-size="20" font-weight="700">.skill</text>
+</g>
+</svg>

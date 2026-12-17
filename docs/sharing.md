@@ -1,6 +1,6 @@
 # 转发给朋友的话
 
-> 你有没有遇到过这种情况：AI 把事做完了，你还是得重写一遍，或者把上次就说过的要求再说一次。我把平时调助手用的做法整理成了一个 skill。用过的稿、改过的地方，以后它应该自己去找。刚开始用也可以，不用先准备材料。打开 README，复制一行给你的 Dot 或 Codex 就能开始。
+> 我不想当 AI 的项目经理。活交给它，还得自己翻旧稿、催进度、检查第一稿。这套规则的意思很简单：以前已经讲过的事，让它自己去找。第一次用也不用准备材料，打开 README，复制一行到你的 Dot 或 Codex。
 >
 > https://github.com/Cyh29hao/new-eight-honors-skill
 
@@ -10,4 +10,4 @@ Stars 说明有多少人愿意关注，不说明有多少人用起来顺。发�
 
 ### 可配套发送的海报
 
-[中文宽版](../assets/manifesto.png) · [中文窄版](../assets/manifesto-mobile.png) · [English artwork](../assets/manifesto-en.png)
+[中文宽版](../assets/editorial-zh.png) · [中文窄版](../assets/editorial-zh-mobile.png) · [English artwork](../assets/editorial-en.png)

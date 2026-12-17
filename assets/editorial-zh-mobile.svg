@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="405" viewBox="0 0 620 405" role="img" aria-labelledby="title desc">
+<title id="title">我不想当 AI 的项目经理。</title>
+<desc id="desc">暖白纸上的黑色铅字，红笔划掉旁边一张退回的稿件。</desc>
+<rect width="620" height="405" fill="#f3eee2"/>
+<path d="M0 0h620v11H0z" fill="#22231d"/>
+<path d="M30 70H590M30 330H590" stroke="#22231d" stroke-width="1.5"/>
+
+<path d="M30 274c130 9 272 4 503-3l-1 4c-178 10-392 13-502 5z" fill="#bc3026"/>
+<g fill="#22231d" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<text x="30" y="49" font-size="31" font-weight="700" letter-spacing="0">新八荣八耻</text>
+<text x="590" y="49" text-anchor="end" font-family="'Courier New',monospace" font-size="17" font-weight="700">DOT / CODEX</text>
+<text x="30" y="174" font-size="94" font-weight="800">我不想当</text>
+<text x="27" y="265" font-size="69" font-weight="800">AI 的项目经理。</text>
+<text x="30" y="370" font-size="19" font-weight="700">给 Dot 和 Codex 的做事约定</text>
+<text x="590" y="370" text-anchor="end" font-family="'Courier New',monospace" fill="#ab3027" font-size="20" font-weight="700">.skill</text>
+</g>
+</svg>

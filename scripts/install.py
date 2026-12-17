@@ -48,7 +48,7 @@ CACHE_PATH = re.compile(
 )
 PREFERENCE_PREFIX = "<!-- eight-honors-preferences: "
 DEFAULT_PREFERENCES = {
-    "quota_mode": "auto", "report_mode": "full", "tone": "direct",
+    "quota_mode": "auto", "report_mode": "folded", "tone": "direct",
     "five_hour_closeout_percent": 30.0,
 }
 PREFERENCE_CHOICES = {
@@ -288,7 +288,7 @@ def _personalized_fragment(fragment, preferences):
         "full": "每份工作报告先写正常正文，末尾附完整八条；纯问答和闲聊省略附录。",
         "milestones": "日常进度简报写发现、问题和下一步；阶段结束、最终交付与中断收尾再附完整八条。",
         "concise": "以简洁正常正文交代结果、依据、缺口和下一步；默认不附八条。",
-        "folded": "工作报告先给正常正文；八条放在末尾，支持时折叠，否则简写。",
+        "folded": "工作报告先给正常正文；八条放在末尾，支持时折叠，否则不附。",
     }[preferences["report_mode"]]
     tone_text = {
         "direct": "用自然直白的话说明结果和建议；有风险或做不了的地方，说明影响及可行下一步。",
@@ -574,7 +574,7 @@ def _configure(args):
     preferences["report_mode"] = _choose("汇报方式", [
         ("full", "工作报告文末逐条说明"),
         ("milestones", "阶段结束与交付附八条"), ("concise", "正常正文，不附八条"),
-        ("folded", "文末折叠八条，不支持则简写")], preferences["report_mode"])
+        ("folded", "文末折叠八条，不支持则不附")], preferences["report_mode"])
     preferences["tone"] = _choose("表达方式", [
         ("direct", "直接表达、少说不"), ("neutral", "中性表达")], preferences["tone"])
     return preferences
