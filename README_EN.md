@@ -5,13 +5,13 @@
   <img src="assets/editorial-en.png" alt="New Eight Honors | I don't want to manage my AI." width="960" />
 </picture>
 
-[Get started](#paste-this-into-your-assistant)　·　[The eight](#eight-rules-for-the-assistant)　·　[中文](README.md)
+[Get started](#paste-this-into-your-ai)　·　[The eight](#eight-rules-for-the-assistant)　·　[中文](README.md)
 
 </div>
 
 I hand off the work, then end up digging out the old draft, chasing progress, and telling the assistant what to do first. We got it right last time. Why am I explaining it all again? New Eight Honors gives the assistant a way to start. Over time, it should learn what works for you.
 
-## Paste this into your assistant
+## Paste this into your AI
 
 ```text
 Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
@@ -27,7 +27,7 @@ A new assistant can start without a preferences interview. When there’s good w
 
 When two directions lead to genuinely different results, read the material first. Have a recommendation and let the person decide what matters. They shouldn't have to plan every step for you.
 
-## 02　Make the correction count next time
+## 02　Correct it once
 
 **“Just change this one.”** Do it this time; leave the standing preference alone.
 
@@ -35,7 +35,7 @@ When two directions lead to genuinely different results, read the material first
 
 I don’t need an assistant that sounds like me. I need one that can tell which draft I’d actually use. [Change or remove a preference](docs/preference-lifecycle.md#english)
 
-## 03　Look at the draft from the other side of the desk
+## 03　Try the handoff
 
 Where will the reader start? What do they need to find? Which part will make them stop? If they still have to rearrange or rewrite the work, it's not ready to hand over.
 
