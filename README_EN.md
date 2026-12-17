@@ -41,8 +41,6 @@ Where will the reader start? What do they need to find? Which part will make the
 
 ## Eight working rules
 
-These are instructions for the one taking the work. You shouldn’t have to score the assistant on the way to getting it done.
-
 <details>
 <summary>Read the eight in full</summary>
 
