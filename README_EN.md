@@ -5,7 +5,7 @@
   <img src="assets/editorial-en.png" alt="New Eight Honors | I don't want to manage my AI." width="960" />
 </picture>
 
-[Get started](#paste-this-into-your-ai)　·　[The eight](#eight-rules-for-the-assistant)　·　[中文](README.md)
+[Get started](#paste-this-into-your-ai)　·　[The eight](#eight-working-rules)　·　[中文](README.md)
 
 </div>
 
@@ -21,7 +21,7 @@ Try it in **Dot** without changing your settings, or add it to your current **Co
 
 Then hand over the next job as usual. See what it does before you add “look at the last one.”
 
-## 01　See what worked last time
+## 01　Look back first
 
 A new assistant can start without a preferences interview. When there’s good work to draw on, read it and understand what made it work before starting this one.
 
@@ -39,7 +39,7 @@ I don’t need an assistant that sounds like me. I need one that can tell which 
 
 Where will the reader start? What do they need to find? Which part will make them stop? If they still have to rearrange or rewrite the work, it's not ready to hand over.
 
-## Eight rules for the assistant
+## Eight working rules
 
 These are instructions for the one taking the work. You shouldn’t have to score the assistant on the way to getting it done.
 
