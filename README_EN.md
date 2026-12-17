@@ -14,10 +14,12 @@ I hand off the work, then end up digging out the old draft, chasing progress, an
 ## Paste this into your assistant
 
 ```text
-Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill .
+Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
 ```
 
 Try it in **Dot** without changing your settings, or add it to your current **Codex** project. [Installation and help](INSTALL.md#for-english-speaking-agents)
+
+Then hand over the next job as usual. See what it does before you add “look at the last one.”
 
 ## 01　See what worked last time
 
