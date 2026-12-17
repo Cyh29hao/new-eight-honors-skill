@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>新八荣八耻 · 第一稿，就想直接用</title>
+<style>
+:root{--paper:#f6f3e8;--ink:#20211c;--blue:#2f49e8;--deep:#263bc2;--hi:#d9fa58;--line:#2f3028;--muted:#555447;font-family:system-ui,"Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(1050px,calc(100% - 40px));margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 0;font:700 .75rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:.25em}
+.top a{margin-inline-start:12px}.top .marker{background:var(--hi);padding:4px 8px}
+h1{font-size:clamp(2rem,6.8vw,5.3rem);line-height:1.07;margin:0;letter-spacing:-.055em}
+.poster{display:block;width:100%;height:auto}
+.lead{display:grid;grid-template-columns:minmax(0,1fr);padding:20px 0 18px}
+.lead p{margin:0;max-width:41em;font-size:clamp(1rem,2vw,1.18rem);line-height:1.65}
+.lead .by{font:700 .72rem/1.5 ui-monospace,Consolas,monospace;max-width:12ch;color:var(--muted);text-align:right}
+.install{background:#fffdf5;border:2px solid var(--line);padding:clamp(14px,2.5vw,24px);position:relative;box-shadow:5px 5px 0 var(--ink)}
+.install h2{margin:0 0 .35em;font-size:clamp(1.18rem,3vw,1.6rem);letter-spacing:-.03em}
+.copy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+textarea{margin:0;min-width:0;width:100%;border:1px solid #918d7c;color:var(--ink);background:var(--paper);border-radius:0;padding:10px 11px;resize:vertical;font:inherit;line-height:1.5;overflow-wrap:anywhere}
+button{align-self:stretch;border:1px solid var(--ink);background:var(--blue);color:white;font:700 1rem/1.15 system-ui,"Microsoft YaHei",sans-serif;padding:12px 18px;cursor:pointer}
+button:hover{background:var(--deep)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.small{color:var(--muted);font-size:.88rem;line-height:1.6;margin:.65em 0 0}
+.status:empty{display:none}.status{min-height:1.5em;margin:.15em 0;font-size:.84rem;color:var(--deep)}
+.routes{border-top:1px solid var(--line);margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.routes article{padding:14px 24px 18px 0}.routes article+article{border-left:1px solid var(--line);padding-left:24px}
+.routes h2{font-size:1.06rem;margin:0 0 .25em}.routes p{margin:0;line-height:1.55}
+footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;font:700 .82rem/1.5 ui-monospace,Consolas,monospace;border-top:1px solid var(--line);padding:16px 0 32px}
+.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:600px){main{width:calc(100% - 28px)}.top{padding:13px 0}.lead{display:block;padding:15px 0}.lead .by{display:none}.routes,.copy-row{grid-template-columns:1fr}.routes article,.routes article+article{border-left:0;padding:14px 0}.routes article+article{border-top:1px solid var(--line)}button{width:100%}.install{box-shadow:3px 3px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="marker">新八荣八耻 / .SKILL</span><nav aria-label="更多"><a href="README.md">README 源文档</a><a lang="en" href="START_HERE_EN.html">English</a></nav></header>
+<h1 class="sr">第一稿，就想直接用。</h1>
+<picture><source media="(max-width:600px)" srcset="assets/manifesto-mobile.png"><img class="poster" src="assets/manifesto.png" alt="" width="1120" height="398"></picture>
+<div class="lead"><p>你本来只交代了一件事，最后却得跟着改顺序、找旧稿、解释「我上次也是这个意思」。不用换助手。把你认可的做法加到现在用的 Dot 或 Codex，下次交代同类活就少解释一遍。</p></div>
+<section class="install" aria-labelledby="install-title">
+<h2 id="install-title">把这一行发给你的 Agent</h2>
+<div class="copy-row">
+<label for="install-line" class="sr">安装提示词</label>
+<textarea id="install-line" rows="3" readonly spellcheck="false">帮我安装并启用新八荣八耻：https://github.com/Cyh29hao/new-eight-honors-skill 。先读 INSTALL.md，按我现在用的助手安装。</textarea>
+<button type="button" id="copy">复制这行</button>
+</div>
+<p class="status" role="status" id="status"></p><p class="small" id="local-note" hidden></p>
+<p class="small">助手会说明规则放哪里，一般只要选一次汇报方式。装好后，像平常一样交代下一件事。</p>
+<details class="small"><summary>助手读不到这个文件？</summary><p>把<a href="INSTALL.md">安装说明</a>和<a href="references/personal-agent.md">个人助手短版</a>发给它。只想试做事方式，直接贴短版就行，不算长期安装。</p></details>
+</section>
+<div class="routes">
+<article><h2>个人助理 · Dot</h2><p>按你做事的方式配合。该办的直接办，有选择需要你定再来找你。</p></article>
+<article><h2>项目助手 · Codex</h2><p>从手头一个项目开始。原来的项目规则保留，选好的做法跟着工作走。</p></article>
+</div>
+<footer><span>新八荣八耻 is all you need.</span><span><a href="INSTALL.md">安装说明（Markdown）</a> · <a href="CODEX_HISTORY_CN.md">原使用记录（Markdown）</a> · <a href="https://github.com/Cyh29hao/new-eight-honors-skill">GitHub</a></span></footer>
+</main>
+<script>
+const field = document.getElementById('install-line');
+const status = document.getElementById('status');
+if (location.protocol === 'file:') {
+  const guide = new URL('./INSTALL.md', location.href);
+  const path = decodeURIComponent(guide.pathname);
+  const windows = /^\/[a-z]:\//i.test(path);
+  const local = guide.hostname ? guide.href : (windows ? path.slice(1).replaceAll('/', '\\') : path);
+  field.value = '帮我按本地「' + local + '」安装并启用新八荣八耻。按我现在用的助手安装，不发布文件。';
+  const localNote = document.getElementById('local-note');
+  localNote.textContent = '你打开的是本地版，复制的是这一版的安装入口；助手需要能读到这份文件。';
+  localNote.hidden = false;
+}
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(field.value);
+  } catch {
+    field.focus();
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    if (!copied) {
+      status.textContent = '已选中。按 Ctrl+C 或长按复制，再发给你的助手。';
+      return;
+    }
+  }
+  status.textContent = '已复制。打开你的助手，粘贴这一行。';
+});
+</script>
+</body>
+</html>

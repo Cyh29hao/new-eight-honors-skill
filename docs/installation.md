@@ -1,25 +1,35 @@
 # 安装、规则合并、更新与卸载
 
+新用户先走 [给 Agent 的一行安装入口](../INSTALL.md)。下文保留 Codex 命令、旧选择与进阶用法。
+
 仓库已更名为 `new-eight-honors-skill`，展示名为“新八荣八耻”。为兼容现有项目，调用名 `$eight-honors`、安装目录、规则标记和安装所有权格式保持不变。已用旧版安装实际验证升级，块外规则保留。
 
-## 一条命令启用当前项目
+## 先预览，再安装
 
-在已有项目根目录运行，需要 Python 3.9+；不需要 Git 或额外 Python 包：
+这份指南适用于**已配置好的项目型助手**，不是账号、联网或桌面软件安装指南。仅想试一件事，可以走[不用安装的粘贴路线](../INSTALL.md#读不到文件或第一次没起效)。
+
+先选一个已经存在的测试项目。在本仓库的已审查 checkout 根目录打开终端，查看 [`scripts/install.py`](../scripts/install.py)，再把下方的示例路径换成目标项目：
 
 ```sh
-python -c "import urllib.request as u;exec(u.urlopen('https://raw.githubusercontent.com/Cyh29hao/new-eight-honors-skill/main/scripts/install.py',timeout=20).read(262144))" --configure
+python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode milestones --tone neutral --dry-run
 ```
 
-向导一次设置连接方式、汇报强度与语气，回车可用显示的默认值。API/中转明确选`api`；计划模式核对当前CLI路由后查询额度。macOS/Linux只有`python3`时替换开头命令即可。下载并执行的是可阅读的[scripts/install.py](../scripts/install.py)。
+预览只列要操作的项目、skill 目录、规则位置和明确选择的偏好，不提供逐行 diff。此时不写入；范围与偏好确认后，用完全相同的参数去掉 `--dry-run`：
+
+```sh
+python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode milestones --tone neutral
+```
+
+例子选了自动识别接入、阶段汇报、中性语气。若使用 API 或中转，两行都把 `--quota-mode auto` 替换为 `--quota-mode api`；偏好也应在两行同步替换。Python 3.9+，无需额外库；本地来源不下载代码。只有 `python3` 的环境就替换命令名。
 
 ## 先选习惯，再装规则
 
-Agent代装时，先一次问清三项并给推荐，用户可回复“用作者默认”；已有明确选择直接沿用。手工向导用`--configure`，脚本化安装用下面的参数。去掉`--configure`且未传偏好时，新安装采用作者默认，已有安装保留原选择。
+Agent 代装按 [新安装入口](../INSTALL.md) 只问正文末尾是否附八条，并确认写入范围。以前选的额度和语气继续沿用。手工向导用`--configure`，脚本化安装用下面的参数。去掉`--configure`且未传偏好时，新安装采用作者默认，已有安装保留原选择。
 
 | 参数 | 选项与默认 |
 | --- | --- |
 | `--quota-mode` | `auto`（默认）、`subscription`、`api`、`off` |
-| `--report-mode` | `full`（作者默认：每份报告八条）、`milestones`（日常推荐：阶段/最终八条）、`concise`（正文为主） |
+| `--report-mode` | `full`（兼容旧安装默认：每份报告八条）、`milestones`（旧选择：阶段/最终八条）、`concise`（不附八条）、`folded`（文末折叠或简写） |
 | `--tone` | `direct`（默认：直接有主见）、`neutral`（中性平实）；都少免责、主动给建议 |
 | `--five-hour-closeout-percent` | 五小时等效余量预留线，默认30；按min(五小时%, 周%×6)判断，用户选10时传10 |
 
@@ -29,16 +39,16 @@ Agent代装时，先一次问清三项并给推荐，用户可回复“用作者
 python path/to/new-eight-honors-skill/scripts/install.py --source path/to/new-eight-honors-skill --project path/to/project --quota-mode api --report-mode milestones --tone direct
 ```
 
-选择写在项目`AGENTS.md`专属块末尾的“本项目选择”，优先于通用默认。可直接改可见的`quota_mode`、`report_mode`、`tone`与预留线，或让Agent带参数更新；普通升级保留选择，显式参数只覆盖对应项。安装后读回选择，再用熟悉的小任务试一次实际体验。
+选择写在项目`AGENTS.md`专属块末尾的“本项目选择”，优先于通用默认。可直接改可见的`quota_mode`、`report_mode`、`tone`与预留线，或让Agent带参数更新；普通升级保留选择，显式参数只覆盖对应项。安装后读回选择，验证规则确实写进了正确的项目；不把一次试跑当成长期习惯已生效。
 
 它会完成：
 
-1. 下载仓库包后，只将需要的运行文件安装到项目 `.agents/skills/eight-honors`，不会把宣传图片和测试装进去。
+1. 从审查过的本地来源读取，只将需要的运行文件安装到项目 `.agents/skills/eight-honors`，不会把宣传图片和测试装进去。
 2. 已有 `AGENTS.md` 要修改时，先备份原始字节到项目 `.eight-honors-backups/` 下的独立时间目录。该目录在 Windows 隐藏，且内部有 Git 忽略规则。
 3. 在 `AGENTS.md` 添加或替换 `EIGHT-HONORS:START/END` 标记块，保留块外内容、UTF-8 BOM 与原有换行方式。
 4. 读回规则、运行文件与偏好，输出实际位置、所选习惯及备份路径。
 
-安装完成后开新会话，调用 `$eight-honors`；也可以让 Agent 列出实际读取的规则和 skill。文件写入与客户端实际加载是两个检查。
+在同一个项目开新会话，照常交代任务。项目规则正常加载就不需要反复调用；想显式使用完整规则时可以用 `$eight-honors`，也可以请助手说明它实际读到了什么。文件写入与客户端实际加载是两个检查。
 
 ## 预览、指定项目与 Claude Code
 
@@ -50,11 +60,7 @@ python path/to/new-eight-honors-skill/scripts/install.py --source path/to/new-ei
 
 Claude Code 中调用 `/eight-honors`。安装器的路径和文件合并行为有测试；实际 Claude 会话加载未实机验收。额度工具仍针对 Codex。
 
-已克隆仓库时，也能离线运行：
-
-```sh
-python path/to/eight-honors-skill/scripts/install.py --source path/to/eight-honors-skill --project path/to/project
-```
+没有本地写文件能力时，请使用[不安装的粘贴路线](../INSTALL.md#读不到文件或第一次没起效)，不要把一段对话当成安装成功。
 
 ## 保护已有内容的方式
 
@@ -80,10 +86,14 @@ git clone https://github.com/Cyh29hao/new-eight-honors-skill .agents/skills/eigh
 
 命令安装器只改所选项目。全局使用时，Codex 用户级 skill 目录是 `~/.agents/skills`；全局规则在 `$CODEX_HOME/AGENTS.md`，未设置时是 `~/.codex/AGENTS.md`。先备份，再手动或由 Agent 合并规则，避免项目与全局重复。
 
-Codex 默认发现 `AGENTS.md`，有 S；同层 `AGENTS.override.md` 优先，项目层级也影响结果。规则默认合并体积有上限，详见 [官方说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
+Codex 默认发现 `AGENTS.md`；同层 `AGENTS.override.md` 优先，项目层级也影响结果。规则默认合并体积有上限，详见 [官方说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
 ## 更新与卸载
 
 命令安装的版本：重复运行安装命令即可核对并更新；手工修改会使它停止，不会覆盖。Git 克隆的版本：检查 `git status` 后使用 `git pull --ff-only`，规则片段需另行比较合并。
 
 卸载前核对准确目录，只移除本 skill 和它的标记块，保留其他规则。交接记录和备份属于项目资料，不跟着 skill 自动删除。
+
+
+
+> 历史上曾提供“下载后立即执行”的一行命令。它不是预览，且会随远端分支变化，已从当前输出与历史说明中移除；现在只推荐上面的已审查本地来源。

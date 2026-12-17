@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="398" viewBox="0 0 1120 398" role="img" aria-labelledby="title desc">
+<title id="title">新八荣八耻：第一稿，就想直接用。</title>
+<desc id="desc">暖白纸面上的黑色大字，右侧是一张蓝色的八字票根。给习惯和偏好留一个下一次。</desc>
+
+<rect width="1120" height="398" rx="4" fill="#f6f3e8"/>
+<rect x="10" y="10" width="1100" height="378" rx="1" fill="none" stroke="#1f201b" stroke-width="2"/>
+<path d="M10 76h1100M10 336h1100M790 76v260" stroke="#21211b" stroke-width="2"/>
+
+<g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#20211c">
+  <text x="38" y="54" letter-spacing="1" font-size="27" font-weight="700">新八荣八耻</text>
+  <text x="1075" y="53" text-anchor="end" font-family="'Courier New',monospace" font-size="23" font-weight="700">FOR DOT + CODEX</text>
+  <text x="40" y="177" font-size="90" font-weight="800">第一稿，</text>
+  <path d="M44 280 554 269l13 14-521 15z" fill="#d9fa58"/>
+  <text x="38" y="280" font-size="90" font-weight="800">就想直接用。</text>
+  <text x="38" y="369" font-size="20" font-family="'Courier New',monospace" font-weight="700">A SKILL FOR HOW WE WORK</text>
+  <text x="1075" y="369" text-anchor="end" font-family="'Courier New',monospace" font-size="20" font-weight="700">CYH29HAO</text>
+</g>
+<g transform="rotate(-7 947 206)">
+  <path d="M824 116h250v185H824v-16a13 13 0 0 0 0-26v-78a13 13 0 0 0 0-26z" fill="#151812" transform="translate(7 8)"/>
+  <path d="M824 116h250v185H824v-16a13 13 0 0 0 0-26v-78a13 13 0 0 0 0-26z" fill="#2f49e8" stroke="#20211c" stroke-width="2"/>
+  <path d="M1015 116h59v185h-59z" fill="#263bc2"/><path d="M1015 118v181" stroke="#e0e5ff" stroke-width="1" stroke-dasharray="2 5"/>
+  <g fill="none" stroke="#f6f3e8" stroke-width="13">
+    <path d="M918 200c-29 0-47-17-47-35s19-30 46-30 44 15 44 32-18 33-43 33zm0 0c-34 0-49 19-49 39 0 22 21 39 51 39 30 0 48-17 48-38 0-20-19-40-50-40z"/>
+    <path d="M857 270l-12 10m137-135 10-12" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M1027 232v46m9-54v54m8-42v42m10-50v50" stroke="#f6f3e8" stroke-width="2"/>
+</g>
+</svg>

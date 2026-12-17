@@ -53,7 +53,7 @@ DEFAULT_PREFERENCES = {
 }
 PREFERENCE_CHOICES = {
     "quota_mode": ("auto", "subscription", "api", "off"),
-    "report_mode": ("full", "milestones", "concise"),
+    "report_mode": ("full", "milestones", "concise", "folded"),
     "tone": ("direct", "neutral"),
 }
 
@@ -287,10 +287,11 @@ def _personalized_fragment(fragment, preferences):
     report_text = {
         "full": "每份工作报告先写正常正文，末尾附完整八条；纯问答和闲聊省略附录。",
         "milestones": "日常进度简报写发现、问题和下一步；阶段结束、最终交付与中断收尾再附完整八条。",
-        "concise": "以简洁正常正文交代结果、依据、缺口和下一步；仅在用户要求或确有解释需要时展开八条。",
+        "concise": "以简洁正常正文交代结果、依据、缺口和下一步；默认不附八条。",
+        "folded": "工作报告先给正常正文；八条放在末尾，支持时折叠，否则简写。",
     }[preferences["report_mode"]]
     tone_text = {
-        "direct": "直接自然地表达，先给判断、方案和可执行建议；少说“不”及防御式免责，事实、风险与权限边界照实说明。",
+        "direct": "用自然直白的话说明结果和建议；有风险或做不了的地方，说明影响及可行下一步。",
         "neutral": "使用中性、清楚、尊重人的措辞，先说明结果与可行路径，再交代影响决定的依据和限制。",
     }[preferences["tone"]]
     settings = json.dumps(preferences, ensure_ascii=False, sort_keys=True, allow_nan=False)
@@ -571,8 +572,9 @@ def _configure(args):
         ("auto", "自动识别"), ("subscription", "ChatGPT计划"),
         ("api", "API/中转"), ("off", "仅阶段交接")], preferences["quota_mode"])
     preferences["report_mode"] = _choose("汇报方式", [
-        ("full", "每份工作报告附八条（作者默认）"),
-        ("milestones", "阶段结束与交付附八条"), ("concise", "简洁正文")], preferences["report_mode"])
+        ("full", "工作报告文末逐条说明"),
+        ("milestones", "阶段结束与交付附八条"), ("concise", "正常正文，不附八条"),
+        ("folded", "文末折叠八条，不支持则简写")], preferences["report_mode"])
     preferences["tone"] = _choose("表达方式", [
         ("direct", "直接表达、少说不"), ("neutral", "中性表达")], preferences["tone"])
     return preferences

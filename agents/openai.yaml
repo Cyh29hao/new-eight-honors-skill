@@ -1,4 +1,4 @@
 interface:
-  display_name: "新八荣八耻 · Agent 工作约定"
-  short_description: "给 Codex 补点人性：有判断、会体谅、肯担事；少免责，交付有验收，中断有交代。"
-  default_prompt: "请按 $eight-honors 和本项目选择完成任务：先理解我的实际目的，主动寻找更好办法，少免责、多给判断与行动，按所选汇报和额度模式交付。"
+  display_name: "新八荣八耻 · 第一稿就想直接用"
+  short_description: "先学你认可的做法，熟事自己办，开放问题想过再问。"
+  default_prompt: "请按 $eight-honors 和本项目约定做这件事：先看已有的合适样例，承担日常决定，交一份从第一次打开就好用的成果。"

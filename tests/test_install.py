@@ -145,7 +145,19 @@ class ProjectInstallTests(unittest.TestCase):
             "five_hour_closeout_percent": 12,
         })
         self.assertTrue(self.rules.read_text(encoding="utf-8").startswith("My project rules\n"))
-        self.assertIn("少说“不”", self.rules.read_text(encoding="utf-8"))
+        self.assertIn("用自然直白的话说明结果和建议", self.rules.read_text(encoding="utf-8"))
+
+    def test_folded_report_only_changes_report_and_survives_upgrade(self):
+        self.rules.write_text("Keep this project rule.\n", encoding="utf-8")
+        self.install(quota_mode="off", report_mode="milestones", tone="neutral")
+        changed = self.install(report_mode="folded")
+        self.assertEqual(changed["preferences"]["report_mode"], "folded")
+        self.assertEqual(changed["preferences"]["quota_mode"], "off")
+        self.assertEqual(changed["preferences"]["tone"], "neutral")
+        text = self.rules.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("Keep this project rule.\n"))
+        self.assertIn("支持时折叠，否则简写", text)
+        self.assertFalse(self.install()["changed"])
 
     def test_preferences_dry_run_reports_choices_and_keeps_every_byte(self):
         self.install(report_mode="full")
