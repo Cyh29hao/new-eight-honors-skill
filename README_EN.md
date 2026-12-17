@@ -17,9 +17,9 @@ I hand off the work, then end up digging out the old draft, chasing progress, an
 Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
 ```
 
-Try it in **Dot** without changing your settings, or add it to your current **Codex** project. [Installation and help](INSTALL.md#for-english-speaking-agents)
+In **Dot**, keep going in the same chat. No settings change. In **Codex**, once it’s installed, open a new session in the same project. [Installation and help](INSTALL.md#for-english-speaking-agents)
 
-Then hand over the next job as usual. See what it does before you add “look at the last one.”
+Then hand it a job you already need done. If there’s an earlier draft, see whether it looks for it before you point it out.
 
 ## 01　Look back first
 
@@ -61,6 +61,6 @@ These rules started in Codex. A personal assistant turns out to need the same ju
 
 **When it works, all you did was ask for the work.**
 
-If you had one less thing to explain, come back and leave a Star. If it doesn't, [tell me where it got stuck](https://github.com/Cyh29hao/new-eight-honors-skill/issues), without posting private drafts.
+If it saved you an explanation, come back and leave a Star. If you still had to repeat yourself, [tell me where it got stuck](https://github.com/Cyh29hao/new-eight-honors-skill/issues), without posting private drafts.
 
 [Cyh29hao](https://github.com/Cyh29hao) · [MIT](LICENSE)
