@@ -1,32 +1,30 @@
 # New Eight Honors
 
-## Stop explaining the same job from scratch
-
-Working rules for Dot and Codex. The assistant looks for methods you’ve already approved. If there’s no past work to draw on, it starts with these rules.
+Working rules for Dot and Codex. When you hand the assistant a familiar task, it should look at work you’ve already approved instead of waiting for you to explain your preferences again.
 
 [Quick start](#quick-start) · [The eight rules](#the-eight-rules) · [简体中文](README.md)
 
-## From writing code to handling the whole job
+## From coding habits to working together
 
-The community’s Eight Honors and Eight Shames for AI coding has a rule about looking up an interface instead of guessing. We borrow that format: name the mistake and say what to do instead.
+The community’s Eight Honors and Eight Shames for AI coding includes a rule about looking up an interface instead of guessing. This project keeps that format, pairing each mistake with a better practice, and applies it to research, writing, design, and everyday work.
 
-Once we were handing Codex reports, research, and webpages, and using Dot for everyday work, a different problem kept coming up: **the assistant could finish the task, but we still had to find the old draft, make every decision, and clean up the result.** These rules cover the work from first request to usable deliverable. [Origins and references](docs/provenance.md)
+The same problem came up in Codex projects and daily work with Dot: even after you settled on a report format, you still had to point the assistant to the old draft. And when the draft came back, you still had to explain which parts weren’t ready to use. The eight rules cover different parts of that job, from understanding the goal and checking sources to reviewing the result and reporting progress. [Origins and references](docs/provenance.md)
 
-## Three things the assistant does
+## Refer to work you’ve already used
 
-### 01　Read work you’ve already approved
+If the assistant can access a related piece of work you’ve used or approved, it starts there. It considers the audience and purpose, then reuses what fits. If there’s nothing to refer to, start by establishing who needs the work and what they’ll use it for.
 
-Open a relevant past result if it’s available and reuse what fits. If it isn’t, get started without asking you to fill out a preference form.
+## When to ask
 
-### 02　Handle routine work; bring a recommendation for big decisions
+Proceed when the path is clear. If a wrong choice would mean doing the work over, read the material, recommend an option, and explain why before asking you to decide.
 
-If a choice could mean doing the work over, read the material before asking you to decide. Before delivery, open the result and use it the way the recipient would.
+## Which feedback carries over
 
-### 03　Keep feedback in scope
-
-“Shorten this one” is a one-off. “Lead with the conclusion in client emails” is a preference for similar work. [Save or remove a preference](docs/preference-lifecycle.md#english)
+“Shorten this one” applies to the draft in front of you. “Lead with the conclusion in client emails” applies to similar work in the future. Lasting preferences can only be saved where the assistant supports them. A trial chat doesn’t change standing settings. [Save or remove a preference](docs/preference-lifecycle.md#english)
 
 ## The eight rules
+
+Reviewing the deliverable means more than checking that a file exists. Open it as the recipient would. If the conclusion is hard to find or a figure is unclear, fix it before handing it over.
 
 | Avoid | Do instead |
 | --- | --- |
@@ -49,7 +47,9 @@ Paste this into your assistant:
 Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
 ```
 
-- **Dot:** Applies to this conversation only. No installation, settings change, or eight-point recap.
-- **Codex:** Installs in the current project. Open a new session there after setup. New installs add an appendix only when it can be folded; existing choices stay as they are.
+- **Dot:** Applies only in this conversation. No installation, settings change, or eight-point recap. Continue in the same chat.
+- **Codex:** Installs in the current project without changing global settings. Open a new session there after setup. New installs include the eight-point appendix only where it can be folded. Existing project settings are preserved.
+
+If your assistant can’t open the repository, copy the [short rules for personal assistants](references/personal-agent.md#english-fallback) into your chat to try them.
 
 [Setup and troubleshooting](INSTALL.md#for-english-speaking-agents) · [MIT License](LICENSE)
