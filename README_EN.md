@@ -1,37 +1,41 @@
+<div align="center">
+
 # New Eight Honors
 
-Eight working rules for Dot and Codex. They don't give the assistant new tools or permissions.
+Eight rules for Dot and Codex: start from work you've approved and handle the ordinary steps through handoff.
 
-You handed off the work, but you're still finding the old draft, chasing updates, and checking the result. Next time around, you have to explain the same choices again. These rules put that work back with the assistant: find a reference, make routine decisions, and check the actual deliverable. Start from what the person has approved; work can still start without a precedent.
+**[One-line setup](#one-line-setup)** · [The eight](#the-eight) &nbsp;|&nbsp; [简体中文](README.md)
 
-[One-line setup](#one-line-setup) · [The eight](#the-eight) · [中文](README.md)
+</div>
+
+You handed off the work, but you're still finding the old draft, chasing updates, and checking the result. We borrowed the format of the community's [Eight Honors and Eight Shames for AI programming](https://github.com/langbot-app/LangBot/blob/8f2b177145eae8649f22d0a9cc0242a04a4a498f/AGENTS.md) and adapted our Codex project rules for Dot: start from a relevant example when there is one, and get on with the task when there isn't.
 
 ## One-line setup
 
-- **Dot:** Send the line in your Dot conversation. Try it there without changing standing settings.
-- **Codex:** Send it in the project where you want the rules. Setup adds a block to the project's `AGENTS.md` and installs the skill files in that project. It backs up existing rules, leaves global settings alone, and has the assistant check for conflicts before installation.
+Send this to Dot or in the Codex project where you want the rules:
 
 ```text
-Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill.
+Follow INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill to enable New Eight Honors. Use it only in this Dot conversation or this Codex project. Do not add permissions or change global settings.
 ```
 
-Stay in the same Dot conversation. For Codex, once the assistant confirms which project was updated, open a new session there and give it a normal task.
+- **Dot:** Try it in this conversation without changing standing settings. Stay here and give it a task.
+- **Codex:** With access to the source and permission to write to the project, it adds skill files and its own block without replacing the other project rules. Once it confirms the files are written, open a new session in the same project to load the rules and give it an ordinary task.
 
-Using regular chat, or can you open the repository but your assistant can't? Paste the [short rules](references/personal-agent.md#english-fallback). [Setup, preferences, and removal](INSTALL.md#for-english-speaking-agents)
+Using regular chat, or can't the assistant open the repository? Open the [short rules](references/personal-agent.md#english-fallback) and paste the text into the conversation. [Setup, preferences, and removal](INSTALL.md#for-english-speaking-agents)
 
-## What the assistant should do
+## What the assistant does
 
-**Start with the approved version.** Find relevant work within existing permissions. Decide what can carry over and what must stay intact. If there is no useful reference, start with this task's reader and purpose.
+**Start with the accepted version.** Open an example the person approved, if it's relevant and available within existing permissions. If there isn't one, start with this task's reader and purpose. Keep what was already agreed when revising something. If the direction is wrong, reread the original request and look at the deliverable instead of patching just the last comment.
 
-**Keep going on ordinary steps.** Research, make routine choices, and check the work without waiting for “continue.” If a choice could change the whole result, look into it and bring a recommendation. If the person needs to sign in or give permission, prepare that step first.
+**Own routine steps; think before asking about a big choice.** Research, make routine calls, and keep going without waiting for “continue.” Bring a recommendation for decisions that could remake the result. Prepare the step before asking for sign-in or permission.
 
-**Check what the recipient will actually get.** Open the file, follow the link, or try the step that matters. A passing test is not a readable deliverable or proof of submission.
+**Try the step the recipient will actually take.** Use the file or entry point they'll receive. A file that opens isn't necessarily clear; passing tests isn't proof of submission.
 
-A one-off correction stays local. If the person wants a preference to carry over, keep it scoped to that kind of work. Replace conflicting habits without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md#english)
+A one-time correction stays local. Carry a preference forward only when the person wants that and the assistant can save it. Replace conflicts without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md#english)
 
 ## The eight
 
-The format borrows from the community's [Eight Honors and Eight Shames for AI programming](https://github.com/langbot-app/LangBot/blob/8f2b177145eae8649f22d0a9cc0242a04a4a498f/AGENTS.md). This version started as project rules for Codex and later expanded to Dot: the work is not always code, and someone may need to use it or take it over. [Origins and sources](docs/provenance.md)
+[Origins and sources](docs/provenance.md)
 
 1. **Get the goal right.** Find out who will use the result and for what. Don't ask if it's already clear.
 2. **Check the facts.** Say what you found and label estimates.
@@ -42,6 +46,6 @@ The format borrows from the community's [Eight Honors and Eight Shames for AI pr
 7. **Stop repeating what doesn't help.** Try a different route or explain what is blocked.
 8. **Give useful updates.** On longer tasks, say what moved, what's left, and what got in the way.
 
-These are rules for the assistant, not a scorecard for you. Progress updates are separate. Dot omits the appendix by default in a trial; a fresh Codex install folds it at the end where the interface supports folding.
+These are rules for the assistant, not a scorecard for you. Progress updates are separate. Dot trials default to no appendix. Fresh Codex installs default to a folded appendix only where the interface supports folding.
 
 [Full rules](SKILL.md) · [Manual setup](docs/installation.md) · [Which assistants can use it](docs/compatibility.md) · [What's been checked](docs/validation.md) · [MIT](LICENSE)

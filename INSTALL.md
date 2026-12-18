@@ -32,7 +32,7 @@
 python -B scripts/install.py --source "." --project "/path/to/project" --dry-run
 ```
 
-4. 安装器会备份项目原规则、保留专属区块之外的文字。读回实际配置和规则位置；区分「文件已写」和「新会话已读取」。确认写到哪个项目后，请用户在**同一项目**开新会话，接着正常交代事情。不让人再加一句测试提示词。第一次接实质工作时，由助手核对自己使用的是这个项目的规则；读不到时自己查入口或用短版继续，别把写入说成已生效。想明确调用完整 skill 时，在新会话用 `$eight-honors`。以后只改汇报方式，重新用对应参数即可；不带选择的普通升级沿用已存偏好。
+4. 安装器会备份项目原规则、保留专属区块之外的文字。读回实际配置和规则位置；区分「文件已写」和「新会话已读取」。确认写到哪个项目后，请用户在**同一项目**开新会话，接着正常交代事情。不让人再加一句测试提示词。第一次接实质工作时，由助手核对自己使用的是这个项目的规则；读不到时自己查入口或用短版继续，别把写入说成已生效。想明确调用完整 skill 时，在新会话用 `$eight-honors`。如果安装器提示项目规则超过 32 KiB，先核对新会话实际读到什么；这只是默认上限提示，不会替你改设置。以后只改汇报方式，重新用对应参数即可；不带选择的普通升级沿用已存偏好。
 
 ## 读不到文件，或第一次没起效？
 
@@ -55,5 +55,7 @@ python -B scripts/install.py --source "." --project "/path/to/project" --dry-run
 **Dot defaults to this conversation only:** read the [short rules](references/personal-agent.md#english-fallback) and continue with the task. Nothing is installed or saved. No appendix is added unless you already asked for one. Only write standing instructions when the person specifically asks to make it permanent, following the host’s confirmation process.
 
 **Codex defaults to an installation in the current project**, with a folded appendix when the host can fold it, otherwise normal reporting with no appendix. Preserve any existing choice. Read the source, preview the change, then read back the actual setting. If the rules don’t take effect, check what this conversation or project loaded before asking the person for help. Writing the files is not evidence that the assistant used the rules. If you can't install it, give the person a short version they can use in the conversation and say what didn't get installed.
+
+To stop the Dot trial, ask the assistant to stop using these rules in this conversation. To remove a Codex installation, ask it to remove only this skill and its managed block from the current project, preserving other rules and any later changes. Back up the current files first; don't restore an old copy over the whole rules file.
 
 If the person wants to change report style, explain the three choices: **A** no appendix; **B** folded at the end, otherwise omit it; **C** detailed at the end. No option is permission to change unrelated settings.

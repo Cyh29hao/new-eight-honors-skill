@@ -43,6 +43,8 @@ MAX_DOWNLOAD = 12 * 1024 * 1024
 MAX_EXPANDED = 32 * 1024 * 1024
 MAX_MEMBER = 8 * 1024 * 1024
 MAX_RUNTIME = 2 * 1024 * 1024
+# Published Codex default, not a query of the user's combined instruction chain.
+CODEX_DEFAULT_PROJECT_DOC_BYTES = 32 * 1024
 CACHE_PATH = re.compile(
     r"scripts/__pycache__/(?:check_codex_quota|codex_quota_workflow)"
     r"\.cpython-[0-9]{2,3}(?:\.opt-[0-9]+)?\.pyc\Z"
@@ -542,7 +544,10 @@ def install(project=None, source=None, agent="codex", dry_run=False, *,
     return {"changed": changed, "dry_run": dry_run, "skill_path": str(plan["skill"]),
             "rules_path": str(plan["rules"]), "backup_path": str(backup) if backup else None,
             "skill_changed": plan["skill_changed"], "rules_changed": plan["rules_changed"],
-            "preferences": plan["preferences"]}
+            "preferences": plan["preferences"],
+            "rules_bytes": len(plan["merged"]),
+            "may_exceed_codex_default": (agent == "codex" and
+                                         len(plan["merged"]) > CODEX_DEFAULT_PROJECT_DOC_BYTES)}
 
 
 def _choose(title, choices, default):
@@ -615,6 +620,12 @@ def main(argv=None):
         elif result["backup_path"]:
             print("Backup (prior private content; do not publish): " + result["backup_path"])
         print("Project preferences: " + json.dumps(result["preferences"], ensure_ascii=False, sort_keys=True))
+        if result["may_exceed_codex_default"]:
+            print("Warning: the merged project rules are %d bytes. Codex defaults to a 32 KiB combined "
+                  "project instruction limit; the rules added at the end may not load. Check the actual "
+                  "project_doc_max_bytes and instruction chain in a new session. You can explicitly "
+                  "invoke $eight-honors when the project skill is available. No Codex settings were changed."
+                  % result["rules_bytes"])
         if not result["dry_run"]:
             print("Open a new agent session and verify which rules and skill it actually reads.")
         return 0

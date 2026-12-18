@@ -8,7 +8,7 @@
 
 这份指南适用于**已配置好的项目型助手**，不是账号、联网或桌面软件安装指南。仅想试一件事，可以走[不用安装的粘贴路线](../INSTALL.md#读不到文件或第一次没起效)。
 
-先选一个已经存在的测试项目。在本仓库的已审查 checkout 根目录打开终端，查看 [`scripts/install.py`](../scripts/install.py)，再把下方的示例路径换成目标项目：
+先选一个已经存在的项目根目录，不选只存放资料的子文件夹。在本仓库的已审查 checkout 根目录打开终端，查看 [`scripts/install.py`](../scripts/install.py)，再把下方的示例路径换成目标项目：
 
 ```sh
 python -B scripts/install.py --source "." --project "/path/to/test-project" --dry-run
@@ -39,7 +39,7 @@ Agent 代装按 [新安装入口](../INSTALL.md) 核对项目范围；新装 Cod
 python path/to/new-eight-honors-skill/scripts/install.py --source path/to/new-eight-honors-skill --project path/to/project --quota-mode api --report-mode folded --tone direct
 ```
 
-选择写在项目`AGENTS.md`专属块末尾的“本项目选择”，优先于通用默认。可直接改可见的`quota_mode`、`report_mode`、`tone`与预留线，或让Agent带参数更新；普通升级保留选择，显式参数只覆盖对应项。安装后读回选择，验证规则确实写进了正确的项目；不把一次试跑当成长期习惯已生效。
+选择写在项目`AGENTS.md`专属块末尾的“本项目选择”，优先于通用默认。让助手带对应参数更新，普通升级保留选择，显式参数只覆盖对应项。若手工改了可见的参数值，请先不带偏好参数重跑安装器，让它同步旁边的规则文字，再开新会话；不要让新值和旧说明同时生效。安装后读回选择，验证规则确实写进了正确的项目；不把一次试跑当成长期习惯已生效。
 
 它会完成：
 
@@ -86,7 +86,7 @@ git clone https://github.com/Cyh29hao/new-eight-honors-skill .agents/skills/eigh
 
 命令安装器只改所选项目。全局使用时，Codex 用户级 skill 目录是 `~/.agents/skills`；全局规则在 `$CODEX_HOME/AGENTS.md`，未设置时是 `~/.codex/AGENTS.md`。先备份，再手动或由 Agent 合并规则，避免项目与全局重复。
 
-Codex 默认发现 `AGENTS.md`；同层 `AGENTS.override.md` 优先，项目层级也影响结果。规则默认合并体积有上限，详见 [官方说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
+Codex 默认发现 `AGENTS.md`；同层 `AGENTS.override.md` 优先，项目层级也影响结果。规则默认合并体积有上限。安装器只知道本项目合并后文件的字节数；超过 Codex 默认 32 KiB 会提示，实际仍看项目说明的合并范围和 `project_doc_max_bytes`。没有提示也不等于已全部加载。详见 [官方说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
 ## 更新与卸载
 

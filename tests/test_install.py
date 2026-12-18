@@ -575,6 +575,19 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertIn("Dry run", result.stdout)
         self.assertEqual(snapshot(self.project), before)
 
+    def test_large_codex_rules_warn_on_preview_and_preserve_user_text(self):
+        prefix = b"# Existing rules\r\n" + b"x" * installer.CODEX_DEFAULT_PROJECT_DOC_BYTES + b"\r\n"
+        self.rules.write_bytes(prefix)
+        before = snapshot(self.project)
+        dry = self.install(dry_run=True)
+        self.assertTrue(dry["may_exceed_codex_default"])
+        self.assertEqual(snapshot(self.project), before)
+        written = self.install()
+        self.assertTrue(written["may_exceed_codex_default"])
+        self.assertGreater(written["rules_bytes"], len(prefix))
+        self.assertTrue(self.rules.read_bytes().startswith(prefix))
+        self.assertIn(installer.START, self.rules.read_bytes())
+
     def test_cli_file_invocation_installs_into_explicit_project(self):
         result = subprocess.run([sys.executable, "-B", str(PACKAGE / "scripts" / "install.py"),
                                  "--project", str(self.project), "--source", str(PACKAGE)],
