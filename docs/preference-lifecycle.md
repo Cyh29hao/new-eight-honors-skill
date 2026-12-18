@@ -14,6 +14,11 @@
 
 长期记录最少写清**对谁、哪类活、现在怎么做**；需要时留指向已认可作品的位置和例外。保存用用户本人的私有位置或项目已有的约定，能看、能改、能撤回。依照宿主要求取得确认。没有写入就直说，别用「记住了」让人以为换个对话也有效。不把只供参考的旧例当授权，不把个人材料写进公开或共享文件。跨助手迁移时只带用户同意带走的内容。
 
+
+## 找不到以前那份，或者换了助手
+
+别让人重新讲一遍。先查这个项目或当前助手能读到的已认可样例，找不到就按本次用途做，并说缺了哪份参考。不把某次口头答复说成已经存好的偏好。迁移时，能拿走的是本人同意带走的做法；哪些记录读得到和哪些操作可做，由新的宿主单独确定。
+
 ## English
 
 Use the work the person accepted, the edits they made, and the reasons they gave. Keep the practice scoped to the kind of job and audience it applies to. For a conflict in the same scope, keep the most recent accepted practice and retain unrelated preferences. A one-off request stays local. Save only in a place the person can inspect and change, with the host's required permission. If nothing was saved, say so. An example doesn't grant new permission.

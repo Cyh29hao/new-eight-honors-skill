@@ -11,16 +11,16 @@
 先选一个已经存在的测试项目。在本仓库的已审查 checkout 根目录打开终端，查看 [`scripts/install.py`](../scripts/install.py)，再把下方的示例路径换成目标项目：
 
 ```sh
-python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode folded --tone neutral --dry-run
+python -B scripts/install.py --source "." --project "/path/to/test-project" --dry-run
 ```
 
 预览只列要操作的项目、skill 目录、规则位置和明确选择的偏好，不提供逐行 diff。此时不写入；范围与偏好确认后，用完全相同的参数去掉 `--dry-run`：
 
 ```sh
-python -B scripts/install.py --source "." --project "/path/to/test-project" --quota-mode auto --report-mode folded --tone neutral
+python -B scripts/install.py --source "." --project "/path/to/test-project"
 ```
 
-例子选了自动识别接入、文末折叠、中性语气。若使用 API 或中转，两行都把 `--quota-mode auto` 替换为 `--quota-mode api`；偏好也应在两行同步替换。Python 3.9+，无需额外库；本地来源不下载代码。只有 `python3` 的环境就替换命令名。
+这两条命令不改已经选好的偏好。新装采用默认值。只有明确要改某项，才在预览和执行两条命令中加同一个参数，例如 `--quota-mode api`。Python 3.9+，无需额外库；本地来源不下载代码。只有 `python3` 的环境就替换命令名。
 
 ## 先选习惯，再装规则
 
@@ -90,9 +90,13 @@ Codex 默认发现 `AGENTS.md`；同层 `AGENTS.override.md` 优先，项目层�
 
 ## 更新与卸载
 
+带有可读工作手册的新版本可以从安装器管理的旧版升级。旧安装器不会识别新版的额外参考文件，不能直接用它降级；需要回退时，先确认目标项目与对应私有备份，再恢复那次备份里的规则和 skill。不要靠删除参考文件绕过检查。
+
+自己写的项目约定放在安装器标记块外。升级保留块外原文和支持的项目选项；手工写进块内的其它文字只留在备份，不作为新版生效内容保留。
+
 命令安装的版本：重复运行安装命令即可核对并更新；手工修改会使它停止，不会覆盖。Git 克隆的版本：检查 `git status` 后使用 `git pull --ff-only`，规则片段需另行比较合并。
 
-卸载前核对准确目录，只移除本 skill 和它的标记块，保留其他规则。交接记录和备份属于项目资料，不跟着 skill 自动删除。
+**撤回时保留装了以后自己写的内容。** 先核对项目绝对路径、该宿主实际的 skill 目录与规则文件。确认文件仍属该安装、没有手工内容混入，并私下备份当前规则与 skill，再移走本 skill 目录、移除 `EIGHT-HONORS:START/END` 之间的管理块，保留其他规则与项目资料。发现已有自定义改动、未知文件或没有足够权限时，不自动删除，先指出要保留什么。不要用旧备份替换整份规则去撤回，否则可能抹掉安装后新增的项目要求。最后读回规则，并在同一项目的新会话确认不再加载它；用户级另装的一份不在这次撤回范围内。
 
 
 

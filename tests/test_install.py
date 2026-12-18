@@ -112,7 +112,9 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertIn("### 本项目选择", text)
         self.assertIn("优先于本块和 skill", text)
         self.assertIn("API/中转；跳过 ChatGPT 计划百分比判断", text)
-        self.assertIn("阶段结束、最终交付与中断收尾再附完整八条", text)
+        mode_line = next(line for line in text.splitlines() if line.startswith("- 汇报方式（`report_mode=milestones`）"))
+        self.assertIn("开工和过程简报不附", mode_line)
+        self.assertIn("确有实质结果时", mode_line)
         self.assertIn("--quota-mode api --five-hour-closeout-percent 15", text)
         self.assertEqual(text.count("EIGHT-HONORS:"), 2)
         for name in installer.RUNTIME_FILES:
@@ -162,7 +164,9 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertEqual(changed["preferences"]["tone"], "neutral")
         text = self.rules.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("Keep this project rule.\n"))
-        self.assertIn("支持时折叠，否则不附", text)
+        mode_line = next(line for line in text.splitlines() if line.startswith("- 汇报方式（`report_mode=folded`）"))
+        self.assertIn("须确认界面能折叠", mode_line)
+        self.assertIn("开工回执、过程简报、提问和简单问答不附", mode_line)
         self.assertFalse(self.install()["changed"])
 
     def test_preferences_dry_run_reports_choices_and_keeps_every_byte(self):
@@ -505,6 +509,44 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertEqual((Path(result["backup_path"]) / "skill" / "SKILL.md").read_bytes(),
                          (PACKAGE / "SKILL.md").read_bytes())
         self.assertTrue((self.skill / "SKILL.md").read_bytes().endswith(b"Updated release.\n"))
+
+    def _legacy_layout(self):
+        previous = {name: (PACKAGE / name).read_bytes() for name in installer.LEGACY_RUNTIME_FILES}
+        for name, data in previous.items():
+            target = self.skill / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        (self.skill / installer.MANIFEST).write_bytes(installer._manifest(previous))
+        old_rules = b"# Existing rules\r\n\r\nKeep this line.\r\n"
+        fragment = installer._personalized_fragment(
+            previous["references/AGENTS.fragment.md"],
+            dict(installer.DEFAULT_PREFERENCES, report_mode="full"),
+        )
+        self.rules.write_bytes(installer._merge_rules(old_rules, fragment))
+        return old_rules
+
+    def test_upgrade_from_legacy_manifest_installs_reference_and_keeps_report_mode(self):
+        old_rules = self._legacy_layout()
+        before = snapshot(self.project)
+        self.assertTrue(self.install(dry_run=True)["skill_changed"])
+        self.assertEqual(snapshot(self.project), before)
+        result = self.install()
+        self.assertTrue(result["skill_changed"])
+        self.assertEqual(result["preferences"]["report_mode"], "full")
+        self.assertTrue(self.rules.read_bytes().startswith(old_rules))
+        self.assertEqual(self.rules.read_bytes().count(installer.START), 1)
+        reference = "references/aligned-work.md"
+        self.assertEqual((self.skill / reference).read_bytes(), (PACKAGE / reference).read_bytes())
+        self.assertFalse((Path(result["backup_path"]) / "skill" / reference).exists())
+        self.assertFalse(self.install()["changed"])
+
+    def test_legacy_install_still_refuses_a_modified_runtime_file(self):
+        self._legacy_layout()
+        (self.skill / "SKILL.md").write_bytes(b"Locally modified.")
+        before = snapshot(self.project)
+        with self.assertRaisesRegex(installer.InstallError, "locally modified"):
+            self.install()
+        self.assertEqual(snapshot(self.project), before)
 
     def test_existing_lock_is_preserved(self):
         lock = self.project / ".eight-honors-install.lock"

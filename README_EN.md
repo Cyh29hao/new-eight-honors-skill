@@ -1,55 +1,47 @@
 # New Eight Honors
 
-Working rules for Dot and Codex. When you hand the assistant a familiar task, it should look at work you’ve already approved instead of waiting for you to explain your preferences again.
+Eight working rules for Dot and Codex. They don't give the assistant new tools or permissions.
 
-[Quick start](#quick-start) · [The eight rules](#the-eight-rules) · [简体中文](README.md)
+You handed off the work, but you're still finding the old draft, chasing updates, and checking the result. Next time around, you have to explain the same choices again. These rules put that work back with the assistant: find a reference, make routine decisions, and check the actual deliverable. Start from what the person has approved; work can still start without a precedent.
 
-## From coding habits to working together
+[One-line setup](#one-line-setup) · [The eight](#the-eight) · [中文](README.md)
 
-The community’s Eight Honors and Eight Shames for AI coding includes a rule about looking up an interface instead of guessing. This project keeps that format, pairing each mistake with a better practice, and applies it to research, writing, design, and everyday work.
+## One-line setup
 
-The same problem came up in Codex projects and daily work with Dot: even after you settled on a report format, you still had to point the assistant to the old draft. And when the draft came back, you still had to explain which parts weren’t ready to use. The eight rules cover different parts of that job, from understanding the goal and checking sources to reviewing the result and reporting progress. [Origins and references](docs/provenance.md)
-
-## Refer to work you’ve already used
-
-If the assistant can access a related piece of work you’ve used or approved, it starts there. It considers the audience and purpose, then reuses what fits. If there’s nothing to refer to, start by establishing who needs the work and what they’ll use it for.
-
-## When to ask
-
-Proceed when the path is clear. If a wrong choice would mean doing the work over, read the material, recommend an option, and explain why before asking you to decide.
-
-## Which feedback carries over
-
-“Shorten this one” applies to the draft in front of you. “Lead with the conclusion in client emails” applies to similar work in the future. Lasting preferences can only be saved where the assistant supports them. A trial chat doesn’t change standing settings. [Save or remove a preference](docs/preference-lifecycle.md#english)
-
-## The eight rules
-
-Reviewing the deliverable means more than checking that a file exists. Open it as the recipient would. If the conclusion is hard to find or a figure is unclear, fix it before handing it over.
-
-| Avoid | Do instead |
-| --- | --- |
-| Mistaking the request for the goal | **Find out what the result needs to do** |
-| Making claims without evidence | **Check and report what you know** |
-| Starting from scratch by default | **Reuse good work** |
-| Following a suggestion blindly | **Exercise judgment** |
-| Treating a passed check as success | **Review the actual deliverable** |
-| Stopping without a handoff | **Leave a way to resume** |
-| Spending effort that won’t change the result | **Know when to stop** |
-| Making people ask for progress | **Keep the person informed** |
-
-[Full assistant instructions](SKILL.md) · [Original Codex notes](CODEX_HISTORY_EN.md)
-
-## Quick start
-
-Paste this into your assistant:
+- **Dot:** Send the line in your Dot conversation. Try it there without changing standing settings.
+- **Codex:** Send it in the project where you want the rules. Setup adds a block to the project's `AGENTS.md` and installs the skill files in that project. It backs up existing rules, leaves global settings alone, and has the assistant check for conflicts before installation.
 
 ```text
-Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
+Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill.
 ```
 
-- **Dot:** Applies only in this conversation. No installation, settings change, or eight-point recap. Continue in the same chat.
-- **Codex:** Installs in the current project without changing global settings. Open a new session there after setup. New installs include the eight-point appendix only where it can be folded. Existing project settings are preserved.
+Stay in the same Dot conversation. For Codex, once the assistant confirms which project was updated, open a new session there and give it a normal task.
 
-If your assistant can’t open the repository, copy the [short rules for personal assistants](references/personal-agent.md#english-fallback) into your chat to try them.
+Using regular chat, or can you open the repository but your assistant can't? Paste the [short rules](references/personal-agent.md#english-fallback). [Setup, preferences, and removal](INSTALL.md#for-english-speaking-agents)
 
-[Setup and troubleshooting](INSTALL.md#for-english-speaking-agents) · [MIT License](LICENSE)
+## What the assistant should do
+
+**Start with the approved version.** Find relevant work within existing permissions. Decide what can carry over and what must stay intact. If there is no useful reference, start with this task's reader and purpose.
+
+**Keep going on ordinary steps.** Research, make routine choices, and check the work without waiting for “continue.” If a choice could change the whole result, look into it and bring a recommendation. If the person needs to sign in or give permission, prepare that step first.
+
+**Check what the recipient will actually get.** Open the file, follow the link, or try the step that matters. A passing test is not a readable deliverable or proof of submission.
+
+A one-off correction stays local. If the person wants a preference to carry over, keep it scoped to that kind of work. Replace conflicting habits without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md#english)
+
+## The eight
+
+The format borrows from the community's [Eight Honors and Eight Shames for AI programming](https://github.com/langbot-app/LangBot/blob/8f2b177145eae8649f22d0a9cc0242a04a4a498f/AGENTS.md). This version started as project rules for Codex and later expanded to Dot: the work is not always code, and someone may need to use it or take it over. [Origins and sources](docs/provenance.md)
+
+1. **Get the goal right.** Find out who will use the result and for what. Don't ask if it's already clear.
+2. **Check the facts.** Say what you found and label estimates.
+3. **Reuse good work.** Open a relevant reference before deciding what to borrow.
+4. **Make an informed decision.** Own routine choices and ask about those that change the direction.
+5. **Verify the real deliverable.** Try it the way the recipient will use it.
+6. **Leave a usable handoff.** Record where to resume; a note doesn't restart work.
+7. **Stop repeating what doesn't help.** Try a different route or explain what is blocked.
+8. **Give useful updates.** On longer tasks, say what moved, what's left, and what got in the way.
+
+These are rules for the assistant, not a scorecard for you. Progress updates are separate. Dot omits the appendix by default in a trial; a fresh Codex install folds it at the end where the interface supports folding.
+
+[Full rules](SKILL.md) · [Manual setup](docs/installation.md) · [Which assistants can use it](docs/compatibility.md) · [What's been checked](docs/validation.md) · [MIT](LICENSE)
