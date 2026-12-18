@@ -1,26 +1,18 @@
-# 把工作规则改成自己的
+# Make the rules yours
 
-不用重新安装，也不用先填偏好表。可直接说这次怎么做，或明确告诉助手哪类事以后要这么做。只改刚才那份，不代表改所有工作。[如何保存、修改和撤回](preference-lifecycle.md)
+No reinstall or questionnaire is needed. Say what you want for this job, or explicitly say which kind of work should be done differently next time. [How to save, revise, or remove a preference](preference-lifecycle.md)
 
-## 汇报怎么改
-
-接任务、报告进度和说明结果，不受八条附录影响。附录在有实质结果时才有用。
-
-| 选择 | 附录 |
+| Setting | Appendix |
 | --- | --- |
-| A / `concise` | 不附。Dot 当前对话试用没有另行指定时用 A。 |
-| B / `folded` | 能确认界面支持折叠，才在文末附。Codex 首次安装用 B。 |
-| C / `full` | 有实质成果的交付报告文末详细写。 |
-| 旧 `milestones` | 已选项目继续保留，有结果的阶段收尾也可附。 |
+| A / `concise` | None; default for a Dot conversation trial. |
+| B / `folded` | Only at the end and only if the interface supports folding; default for a new Codex install. |
+| C / `full` | Detailed at the end of a substantive delivery. |
+| Existing `milestones` | Keep it if already selected; may also add an appendix to substantive milestone reports. |
 
-已有项目选择不因更新改变。要换，只在该项目告诉助手你要哪一种；它应读出现有规则，只改相应选项。不需要重新设置额度和语气，也不为了调整附录而改全局。
+An appendix is separate from ordinary acknowledgments, progress reports, and verified results. Updating keeps the existing project choices. To change one, tell the agent what you want in that project; leave tone, quota settings, and global settings alone unless explicitly requested.
 
-## 语气和取舍
+Lead with the judgment, the reason, and the next step. Use direct or neutral language without burying a genuine risk. The agent should handle routine decisions; people should steer consequential choices and provide required authorization.
 
-先说判断、依据和下一步。语气可以直接或中性；不要用长篇免责把结果藏起来，也不为显得肯定而隐去真正的风险。常规选择助手负责，方向性取舍和必要授权由人决定。
+Give the new session an ordinary job and judge the work, not whether the agent can repeat the rules. For long work see [quota and recovery](../references/quota-and-recovery.md); a checkpoint is not automatic scheduling.
 
-## 用正常工作判断
-
-新会话里照常交代一件工作。助手应自己核对读到的规则，找适合的参考并走实际交付入口。仅复述八条、或能指出在哪里安装，不能证明工作变好。只修出现了问题的规则，不把每次的做法都升为通用流程。[验证范围](validation.md)
-
-长任务需要额度与接续的，再看[额度与恢复](../references/quota-and-recovery.md)。留检查点不是安装自动调度。
+[简体中文](customization.zh-CN.md)

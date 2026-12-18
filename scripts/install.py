@@ -34,7 +34,16 @@ LEGACY_RUNTIME_FILES = (
     "references/quota-and-recovery.md", "scripts/check_codex_quota.py",
     "scripts/codex_quota_workflow.py",
 )
-RUNTIME_FILES = LEGACY_RUNTIME_FILES + ("references/aligned-work.md",)
+PRE_BILINGUAL_RUNTIME_FILES = LEGACY_RUNTIME_FILES + ("references/aligned-work.md",)
+TRANSLATION_FILES = (
+    "SKILL.zh-CN.md",
+    "references/AGENTS.fragment.zh-CN.md",
+    "references/aligned-work.zh-CN.md",
+    "references/reporting.zh-CN.md",
+    "references/quota-and-recovery.zh-CN.md",
+    "references/personal-agent.md", "references/personal-agent.zh-CN.md",
+)
+RUNTIME_FILES = PRE_BILINGUAL_RUNTIME_FILES + TRANSLATION_FILES
 MANIFEST = ".eight-honors-install.json"
 OWNER = "eight-honors-project-installer"
 START = b"<!-- EIGHT-HONORS:START -->"
@@ -262,12 +271,17 @@ def _saved_preferences(original):
         # The visible setting values are the editing surface. The JSON comment is
         # installer metadata, not a second choice that silently defeats hand edits.
         visible = {}
+        def visible_values(key):
+            return re.findall(r"(?m)^- [^\n`]*(?:\(|\uff08)`" + re.escape(key)
+                              + r"=([^`\r\n]+)`(?:\):|\uff09\uff1a)", block)
+
         for key in PREFERENCE_CHOICES:
-            matches = re.findall(r"(?m)^- [^\n]*（`" + re.escape(key) + r"=([^`]+)`）：", block)
+            matches = visible_values(key)
             if len(matches) != 1:
                 raise ValueError("Missing or duplicate visible preference")
             visible[key] = matches[0]
-        reserves = re.findall(r"(?m)^- 计划预留线：五小时(?:剩余|等效余量) ([^%\n]+)%", block)
+        reserves = visible_values("five_hour_closeout_percent") + re.findall(
+            r"(?m)^- \u8ba1\u5212\u9884\u7559\u7ebf\uff1a\u4e94\u5c0f\u65f6(?:\u5269\u4f59|\u7b49\u6548\u4f59\u91cf) ([^%\n]+)%", block)
         if len(reserves) != 1:
             raise ValueError("Missing or duplicate visible reserve")
         visible["five_hour_closeout_percent"] = float(reserves[0])
@@ -282,32 +296,31 @@ def _personalized_fragment(fragment, preferences):
     quota = preferences["quota_mode"]
     threshold = "%g" % preferences["five_hour_closeout_percent"]
     quota_text = {
-        "auto": "自动核对当前连接方式；确认是 ChatGPT 计划才用真实计划额度。API/中转或来源未明时按阶段保存、交接。",
-        "subscription": "使用 ChatGPT 计划；核实当前连接和额度来源后按真实余额收尾。",
-        "api": "使用 API/中转；跳过 ChatGPT 计划百分比判断，按阶段保存成果和下一步；有服务商真实预算时按其口径执行。",
-        "off": "仅做阶段保存与交接，不自动查询计划额度；按本次时间、预算和停止要求收尾。",
+        "auto": "Check the connection. Use plan allowance only for a confirmed ChatGPT plan. Otherwise, save work at useful milestones and leave a handoff.",
+        "subscription": "Confirm the connection and allowance source, then use the actual ChatGPT plan balance to plan closeout.",
+        "api": "Do not use ChatGPT plan percentages. Save results and the next step, using the provider's budget only when it is available.",
+        "off": "Save work at milestones and leave a handoff. Do not query plan allowance automatically.",
     }[quota]
     report_text = {
-        "full": "只在已交付实质结果的报告末尾附完整八条；开工回执、过程简报、提问和简单问答不附。",
-        "milestones": "开工和过程简报不附。阶段结束、交付或中断收尾确有实质结果时，末尾附完整八条。",
-        "concise": "以简洁正常正文交代结果、依据、缺口和下一步；默认不附八条。",
-        "folded": "只在已交付实质结果的报告末尾附八条，且须确认界面能折叠；开工回执、过程简报、提问和简单问答不附。",
+        "full": "Add the eight items only at the end of a report that delivers a substantive result. Omit them from acknowledgments, progress updates, questions, and quick answers.",
+        "milestones": "Omit the appendix from acknowledgments and progress updates. Include it at a milestone, handoff, or closeout only when there is a substantive result.",
+        "concise": "Use the main text for results, evidence, gaps, and next steps. No eight-item appendix by default.",
+        "folded": "Include the appendix only after a substantive delivery and when the interface supports folding. Omit it from acknowledgments, progress updates, questions, and quick answers.",
     }[preferences["report_mode"]]
     tone_text = {
-        "direct": "用自然直白的话说明结果和建议；有风险或做不了的地方，说明影响及可行下一步。",
-        "neutral": "使用中性、清楚、尊重人的措辞，先说明结果与可行路径，再交代影响决定的依据和限制。",
+        "direct": "State the result and recommendation plainly. When a limit matters, say what it affects and what to do next.",
+        "neutral": "Use a calm, clear tone. Give the result and a viable next step before the evidence and limitations that affect the decision.",
     }[preferences["tone"]]
     settings = json.dumps(preferences, ensure_ascii=False, sort_keys=True, allow_nan=False)
-    section = ("\n\n### 本项目选择\n\n"
-               "此处选择优先于本块和 skill 的默认偏好；用户最新指令优先。\n\n"
+    section = ("\n\n### Project choices\n\n"
+               "These choices take priority over skill defaults. Follow the user's latest instructions.\n\n"
                + PREFERENCE_PREFIX + settings + " -->\n\n"
-               + "- 连接与额度（`quota_mode=" + quota + "`）：" + quota_text + "\n"
-               + "- 汇报方式（`report_mode=" + preferences["report_mode"] + "`）：" + report_text + "\n"
-               + "- 表达方式（`tone=" + preferences["tone"] + "`）：" + tone_text + "\n"
-               + "- 计划预留线：五小时等效余量 " + threshold + "%（按min(五小时剩余%, 周剩余%×6)判断，仅适用于真实计划额度）。\n"
-               + "- 调用配套额度工具时使用 `--quota-mode " + quota
-               + " --five-hour-closeout-percent " + threshold
-               + "`；checker 与 admit 保持相同参数。\n")
+               + "- Account and quota (`quota_mode=" + quota + "`): " + quota_text + "\n"
+               + "- Reporting (`report_mode=" + preferences["report_mode"] + "`): " + report_text + "\n"
+               + "- Tone (`tone=" + preferences["tone"] + "`): " + tone_text + "\n"
+               + "- Plan reserve (`five_hour_closeout_percent=" + threshold + "`): five-hour equivalent. For a real plan, use the lower of the five-hour percentage and six times the weekly percentage.\n"
+               + "- Pass `--quota-mode " + quota + " --five-hour-closeout-percent " + threshold
+               + "` to the quota helper. Use the same values for checker and admit.\n")
     return (text[:text.index(END.decode("ascii"))].rstrip() + section
             + END.decode("ascii")).encode("utf-8")
 
@@ -350,7 +363,8 @@ def _existing_skill(destination):
                 else:
                     actual.add(relative)
     legacy_expected = set(LEGACY_RUNTIME_FILES) | {MANIFEST}
-    if actual not in (expected, legacy_expected):
+    previous_expected = set(PRE_BILINGUAL_RUNTIME_FILES) | {MANIFEST}
+    if actual not in (expected, previous_expected, legacy_expected):
         raise InstallError("Existing skill is unowned or has extra/missing files; preserve it and review manually: "
                            + str(destination))
     existing = {name: _read_file(destination / name) for name in actual | caches}
@@ -551,11 +565,11 @@ def install(project=None, source=None, agent="codex", dry_run=False, *,
 
 
 def _choose(title, choices, default):
-    options = "；".join("%d=%s" % (index, label)
+    options = "; ".join("%d=%s" % (index, label)
                        for index, (_, label) in enumerate(choices, 1))
     while True:
         try:
-            answer = input(title + "（" + options + "；直接回车=" + default + "）：").strip()
+            answer = input(title + " (" + options + "; Enter keeps " + default + "): ").strip()
         except EOFError as exc:
             raise InstallError("Preference selection ended before installation; use explicit preference flags or finish --configure.") from exc
         if not answer:
@@ -564,7 +578,7 @@ def _choose(title, choices, default):
             return choices[int(answer) - 1][0]
         if answer in {value for value, _ in choices}:
             return answer
-        print("请选择上列序号或名称。")
+        print("Choose one of the listed numbers or values.")
 
 
 def _configure(args):
@@ -574,16 +588,16 @@ def _configure(args):
     preferences = dict(DEFAULT_PREFERENCES, **saved)
     preferences.update(_preference_overrides(args.quota_mode, args.report_mode, args.tone,
                                            args.five_hour_closeout_percent))
-    print("选择本项目的工作偏好；现有设置会保留，回车接受括号内默认。")
-    preferences["quota_mode"] = _choose("连接方式", [
-        ("auto", "自动识别"), ("subscription", "ChatGPT计划"),
-        ("api", "API/中转"), ("off", "仅阶段交接")], preferences["quota_mode"])
-    preferences["report_mode"] = _choose("汇报方式", [
-        ("full", "工作报告文末逐条说明"),
-        ("milestones", "阶段结束与交付附八条"), ("concise", "正常正文，不附八条"),
-        ("folded", "文末折叠八条，不支持则不附")], preferences["report_mode"])
-    preferences["tone"] = _choose("表达方式", [
-        ("direct", "直接表达、少说不"), ("neutral", "中性表达")], preferences["tone"])
+    print("Choose this project’s preferences. Press Enter to keep the existing or default value.")
+    preferences["quota_mode"] = _choose("Account mode", [
+        ("auto", "Auto-detect"), ("subscription", "ChatGPT plan"),
+        ("api", "API or proxy"), ("off", "Milestone handoffs only")], preferences["quota_mode"])
+    preferences["report_mode"] = _choose("Reporting", [
+        ("full", "Full appendix after substantive delivery"),
+        ("milestones", "Milestone and delivery appendix"), ("concise", "No appendix"),
+        ("folded", "Folded appendix where supported")], preferences["report_mode"])
+    preferences["tone"] = _choose("Tone", [
+        ("direct", "Plain and direct"), ("neutral", "Calm and neutral")], preferences["tone"])
     return preferences
 
 

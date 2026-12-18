@@ -1,33 +1,39 @@
-# 更新记录
+# Changelog
 
-## 2026-12-18｜把认可的做法留给下次
+[简体中文](CHANGELOG.zh-CN.md)
 
-- 中文首页措辞调整，保留标题层级、英文首页和一行启用指令。
-- 开工时从认可的成品里找出这次值得借的做法；交付时把实际成品与约定对照，也检查没要求改的部分。一回可以接受，不等于所有场合都照做。
-- 安装说明补上如何用一件平常的工作看效果，不要求另跑演练或检查安装日志。
+## English and Simplified Chinese documentation
 
-## 2026-12-18｜先看实际采用的成品
+- English is the default. Matching Simplified Chinese documentation has explicit language links; the Codex history and detailed Chinese evidence remain available.
 
-- 中英文首页先给项目名、一句用途、启用入口，八条原文保留在正文里。解压包的启用页使用本包，不跳去线上另一版。
-- 做修改时，已确认的版式、输出和行为也要检查，不能只验新改的部分。点名的参考从读者实际入口打开。
-- Codex 项目规则很长时，预检和安装会提示可能达到了默认加载上限；不替用户改限额或删旧规则。修改项目选项时同步规则正文，避免新选项旁边还留着旧说明。
+## 2026-12-18 | Carry accepted decisions into the next task
 
-## 2026-12-18｜重新整理首页与启用流程
+- Revised the Chinese homepage wording while keeping the heading structure, English homepage, and single activation line.
+- Start from accepted work; at delivery, check the actual result against the request, including what should remain unchanged. Accepting a choice once does not make it universal.
+- Use an ordinary task to assess the setup; no separate exercise or installation-log inspection is required.
 
-- 中英文首页改为常规仓库说明：问题、适用对象、一行启用、工作方式、八条原文。旧海报保留作历史资料。
-- 规则明确优先打开已认可成品，修一处时保住已采用的部分；遇到授权或真实阻塞，继续做不依赖它的部分。新增按需读取的工作手册。
-- 开工、提问和过程简报不附八条。安装示例不再覆盖已有选项，仍保留项目级备份和旧安装升级。撤回时只撤本 skill 的规则与文件，不以旧备份覆盖整个项目。
-- [本版核过的范围](docs/validation.md)与旧版记录分开。
+## 2026-12-18 | Look at the work the user actually adopted
 
-## 2026-12-18｜我不想当 AI 的项目经理
+- Both homepages lead with the title, a one-line purpose, and activation. The complete rules remain in the body. The extracted package uses its own activation entry rather than another online version.
+- Check confirmed layout, outputs and behavior as well as new changes. Open the named reference through the reader's actual entry point.
+- Codex preflight and install warn about the default project instruction limit without changing it or removing old rules. Project option changes also update their rule text.
 
-- README 改成作者宣言；配套中英桌面、窄屏封面。一行入口放在首屏，原使用记录仍在另页。
-- Dot 默认只在当前对话启用，不改长期设置、不附八条。Codex 新装默认仅在可折叠时附八条；已有选择不变。
-- 不支持折叠时只给正常正文，需要时再主动查看八条。
+## 2026-12-18 | Reorganize the homepage and activation
 
-## 2026-12-18｜第一稿，就想直接用
+- Both homepages now present the problem, audience, activation, approach, and full rules. Old posters remain in the archive.
+- Open accepted work first, preserve adopted decisions, and continue work that doesn't depend on a blocker or pending authorization. Added an on-demand handbook.
+- No eight-point recap on opening, questions, or progress messages. Install examples no longer override existing selections; backups and legacy upgrades remain. Removal affects the skill's own rules and files, not the entire project.
+- [Current validation](docs/validation.md) is separate from older results.
 
-- 从一套 Codex 工作约定，扩展为 Dot 与 Codex 都能使用的一套协作习惯。旧版使用记录保留在 [原 Codex 记录](CODEX_HISTORY_CN.md)。
-- 先找用户认可的同类成果；没有样例就按起步规则交一份。将适用于后续的纠正留在本人能够查看、修改的位置。
-- 新的[安装入口](INSTALL.md)支持三种文末汇报方式；普通更新保留已有项目选择。运行文件清单不变，旧项目可以直接升级。
-- 中文和英文首页均有宽版和窄版。离线打开时，复制指令指向这一份安装说明，不跳去远端其他版本。
+## 2026-12-18 | I don't want to manage my AI
+
+- Introduced an author's manifesto with English and Chinese desktop and narrow-screen covers, a one-line entry, and a separate historical record.
+- Dot defaults to the current conversation without changing durable settings or adding a recap. New Codex installations default to a folded recap only when supported; existing selections remain.
+- When folding is unavailable, show the normal message and provide the recap on request.
+
+## 2026-12-18 | A first draft worth using
+
+- Extended a Codex work agreement to Dot. The [original Codex history](CODEX_HISTORY_EN.md) is preserved.
+- Start from comparable work the user accepted; use defaults when no example is available. Retain durable corrections where the user can read and change them.
+- The [installation entry](INSTALL.md) supports three reporting choices and preserves existing project selections during ordinary updates. The runtime file list stayed the same for upgrades.
+- Both language homepages have wide and narrow layouts. When opened offline, activation points to the matching installation instructions.

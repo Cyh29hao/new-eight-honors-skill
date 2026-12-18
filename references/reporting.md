@@ -1,39 +1,41 @@
-# 报告怎样让人读懂
+# Reporting people can use
 
-先让人读懂实际结果、主要问题、取舍和可行下一步。只有有实际结果的交付报告才用以下选项：concise 不附八条，folded 只在确认能折叠时放文末，full 在文末详细说明；旧 milestones 也可在阶段真正结束时附。开工回执、提问和过程简报都不是交付报告。
+[简体中文](reporting.zh-CN.md)
 
-## 先把人照顾明白
+Make the actual result, main issue, tradeoff and next practical step clear. The appendix is only for substantive delivery reports: `concise` omits it, `folded` puts it at the end only when folding is confirmed, and `full` explains the eight in detail at the end. Legacy `milestones` may also include it at actual milestone completion. Acknowledgments, questions and progress notes aren't delivery reports.
 
-先给判断和推荐，再说明必要依据；限制连同影响与替代路径一起交代。减少防御、免责式铺垫，省去“这不代表”“这不意味着”和无关反面情形；准确的风险、证据缺口仍如实说明。用直白、自然、尊重人的语言，让用户更快知道该怎么办。
+## Lead with what helps
 
-工作结果优先，测试总数、文件数和自评分默认省略，证据按需链接。常规可逆选择自己负责，把需要用户决定的取舍一次问清。
+Give your judgment and recommendation first, followed by the necessary evidence. Explain a constraint alongside its impact and an alternative. Skip defensive disclaimers and irrelevant hypotheticals, but be accurate about risks and missing evidence. Use plain, respectful language that helps people decide what to do.
 
-## 一个完整的设计示例
+Lead with results. Omit test counts, file counts and self-scores by default; link to evidence as needed. Own routine reversible choices and ask about real tradeoffs in one go.
 
-**以下是虚构的说明例子，不是本仓库的测试记录。**
+## A complete design example
 
-> 已修复手机上按钮被底栏遮挡的问题。复用了项目已有的安全区域样式；在 390 × 844 和 375 × 667 两个视口检查，按钮均能点击。桌面布局已回归检查；尚未使用实体手机测试。
+**This is fictional and is not a test record for this repository.**
+
+> Fixed the mobile submit button that was hidden by the bottom bar. Reused the project's safe-area style; the button was clickable in both 390 × 844 and 375 × 667 browser viewports. The desktop layout was also checked. Not yet tested on a physical phone.
 >
-> 1. **以误认目标为耻，以明确成效为荣**：本次目标是让短屏手机上的提交按钮可见、可点，范围保持在这个弹窗。
-> 2. **以无据断言为耻，以查证求实为荣**：先用截图和点击结果确认遮挡，没有把“样式已改”写成修复成功。
-> 3. **以闭门造轮为耻，以择优复用为荣**：查看了项目其他弹窗，采用已有安全区域样式，因此没有新增布局库。
-> 4. **以照单全收为耻，以独立判断为荣**：直接采用已有样式解决问题，未要求用户逐个决定间距。
-> 5. **以表面达标为耻，以实物验收为荣**（重要）：两个浏览器视口中实际点击通过，桌面布局也已检查；实体手机效果仍未验证。
-> 6. **以无声中断为耻，以有据续作为荣**：任务本轮完成，无待恢复工作，因此没有创建定时任务或额外交接文件。
-> 7. **以无效消耗为耻，以及时收敛为荣**：修改只涉及弹窗布局，通过相关检查后停止，没有扩展到全站改版。
-> 8. **以黑箱推进为耻，以主动汇报为荣**：正文交代了修复范围、检查结果和实体设备的验证缺口。
+> 1. **Aim for a clear outcome, not the wrong goal.** Make the submit button visible and clickable on short mobile screens; keep the change to this dialog.
+> 2. **Verify facts, don't make unsupported claims.** Confirmed the obstruction with screenshots and clicks; a styling change wasn't evidence of a fix.
+> 3. **Reuse what works, don't reinvent it in isolation.** Checked other project dialogs and reused their safe-area style without adding a library.
+> 4. **Use judgment, don't execute blindly.** Used the existing pattern without asking the user to decide each spacing value.
+> 5. **Inspect the real deliverable, don't settle for surface checks.** Clicked through both browser viewports and checked desktop; physical hardware is still unverified.
+> 6. **Leave a way to resume, don't stop without a trace.** No work was scheduled for recovery, so no trigger or handoff file was made.
+> 7. **Converge on time, don't waste effort.** Stopped after fixing and checking the dialog rather than redesigning the site.
+> 8. **Report progress, don't work in a black box.** The report explains the scope, checks and gap in device testing.
 
-标题后的说明要让没看过程的人也读得懂。第 3 条在有实质选型时列候选、来源、采用与舍弃原因；在小修改中说明沿用已有实现即可，不为格式额外上网。
+Make each explanation readable to someone who didn't watch the work. If there was a genuine choice under principle 3, name candidates, sources, and why one was chosen and others weren't. In a small revision, naming the reused implementation is enough; don't browse just to satisfy the format.
 
-## 进度与收尾
+## Progress and closeout
 
-进度就说发现、未定之处和下一步，不附八条。长任务按用户约定，在有实质进展、阻塞或估计变化时说明。长等待状态只首次说明，后续在恢复、失败或需要用户动作时通知。
+Report findings, open decisions and next steps, without the appendix. Follow the user's reporting agreement for meaningful progress, blockers and estimate changes. Report a long wait once; follow up when work resumes, fails, or needs the user.
 
-收尾先说已完成什么、还剩什么，链接目前最完整的成果，再交代缺口、准确下一步和实际接续安排。API预算与计划余额按当前服务区分；阶段报告保存在项目私有工作目录。
+At closeout, say what's done and what remains, link the most complete result, then explain gaps, exact next step and actual arrangements to resume. Separate API budgets from plan limits according to the service in use. Save milestone reports in a private project working directory.
 
-## 怎样减少格式负担
+## Keep the format light
 
-- 简单的工作直接说结果；别为了附八条把小事写成长报告。
-- 保留用户选好的方式。折叠不可用时，只发正文；用户主动要求展开时再列，不发八条简记或界面无法显示的标记。
-- 保留正常正文，不能把结果藏在八条里；减少重复路径和命令。
-- 不设置统一自评分。评分不能证明真正可用，也不能替代用户验收。
+- Give the result directly for simple work.
+- Preserve the user's mode. Without confirmed folding, send the main report alone, not a shorthand appendix or unsupported markup. Expand it if the user asks.
+- Keep the result in the main report; avoid repeating paths and commands.
+- Don't impose a self-score. It can't prove usability or replace acceptance.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "新八荣八耻 · 第一稿就想直接用"
-  short_description: "先学你认可的做法，熟事自己办，开放问题想过再问。"
-  default_prompt: "请按 $eight-honors 和本项目约定做这件事：先看已有的合适样例，承担日常决定，交一份从第一次打开就好用的成果。"
+  display_name: "New Eight Honors"
+  short_description: "Learn what works for this person and deliver work they can use."
+  default_prompt: "Use $eight-honors and this project's agreements: open a relevant approved example, own routine decisions, and deliver work that is usable on first opening."

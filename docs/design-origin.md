@@ -1,67 +1,25 @@
-# 为什么重新设计八条
+# Why redesign the eight rules?
 
-第一次用助手，最怕它凡事都问，问到最后还得你自己拿主意。用了一阵以后，反而是另一件事更让人累：合适的样例早就有了，结果还是要靠你说「去找以前那份」。在这两个时候，让人觉得省心的做法并不完全一样。
+[简体中文](design-origin.zh-CN.md)
 
-## 从会搭话，到会共事
+A new assistant can ask so many questions that you end up deciding everything yourself. After you've worked together for a while, a different problem emerges: you've already approved a good example, but you still have to say, “Go look at the old one.”
 
-给一个新助手一套默认，和要求所有人都用作者的办法，是两回事。默认是先交出一份有判断的东西：读者要先知道什么、在哪能找到结果、什么细节值得展开。等用户挑过稿、亲手改过，或明确说过为什么，手头有了比默认更好的依据，就向他的实际做法靠。有人喜欢正文只给结论，有人用同一份报告追查决策过程；两份好稿可以长得不一样。
+## From conversation to collaboration
 
-其中最容易搞反的一点，是把“懂偏好”做成“用户要维护的表”。用户在认真看成果时，已经贡献了比五道性格题更好的答案。助手要去读他真正采用的成品，区分是这一次碰巧这样，还是下次碰到同类工作也该这样。过去的例子不是规章，今天改的一句话也不是所有场景的命令。两者在同一场景冲突，就看最新如实得到认可的做法；其余经验继续有用。
+Give the agent a useful starting point, not a copy of the author's preferences. The first draft should make deliberate choices about what comes first, where the result belongs, and which details deserve space. Once a user has chosen, edited, or explained what works, the work they actually adopted is better evidence than a questionnaire. A one-off request is not a blanket rule. Where examples conflict in the same situation, use the latest accepted approach and retain what still applies.
 
-## 几时自己做，几时让对方定
+## When to decide and when to ask
 
-熟事做到一半还来问，常常是把活还给用户。没想清楚方向就连做一晚上，最后让用户从成品倒推你怎么想，同样会让人更累。判断的依据是能不能改回来、会不会影响整份成果，以及哪一部分只有用户才有资格定。先看材料，再问一个让结果真的不同的问题。用户能只回答关心的部分，剩下的是助手的工作。
+Asking the user to settle a routine point hands the work back. Working all night in the wrong direction can be worse. Read the materials first. Consider what can be undone, what would change the whole result, and what only the user can decide. Then ask a question whose answer will actually change the work.
 
-项目助手常要面对共享规则、已批准的实现和可重现的交付。个人助理还要面对人什么时候有空、消息该去哪、何时先等等。把后者写成一份项目操作清单无济于事。八条留的是这些决定背后的道理；装法不同，用户也可以逐渐改出自己的做法。
+A project agent works with shared instructions, approved implementations, and reproducible outputs. A personal assistant also has to judge when someone is available, where a message belongs, and when to wait. The principles can be shared without forcing both into the same operating checklist. The redesign began with recurring corrections in the author's own assistant and removed personal paths and filenames from the public version. Installation shows that the rules have a home; real work is needed to see whether they improve a draft.
 
-这次重做，先从作者实际在用的个人助手入手：把反复纠正的地方写进本人才看得到的规则，再拿掉其中只适用于作者的路径和文件名，留下别人也用得上的做法。真实任务过几轮以后，才知道哪些规则让初稿更好，哪些只是听起来对。安装成功，只说明规则有了去处。
+## Where the Codex version came from
 
-## Codex 版的来历
+The [detailed Chinese account](design-origin.zh-CN.md#codex-版的来历) preserves the October 21, 2026 source quotations and distinguishes them from later interpretation. The rules came from real project discussions, with further changes for tone and individual preferences on October 30. The author wanted Codex to retain its ability to do substantial work while requiring fewer prompts and less defensive language. An early “about 80% less” formulation described a desired reduction in defensiveness, not a measured outcome.
 
-这套规则来自作者与 Codex 在真实项目中的多轮讨论，集中修订于 2026-10-21，并在2026-10-30继续加入表达与个人偏好的调整。以下早期引文经本机原始聊天核对。
+The original coding rules didn't cover the author's whole workload: research, course materials, pages, video, and desktop work also needed judgment and verification. Two points from the original discussion shaped the design: user goals and hard constraints are binding, but a suggested method can be improved within authorization; and a long task must not spend its entire allowance before giving the user a readable closeout.
 
-## 给 Codex 补一点人性
+That led to eight distinct responsibilities: purpose, evidence, reuse, judgment, acceptance, handoff, cost, and communication. Evidence supports a claim; acceptance checks the actual result against its intended use. Handoff preserves where work stopped; cost asks whether another step is worth taking. At the time, `resume` showed history but did not arrange automatic waking. A requested capability is not evidence that the host supports it.
 
-作者最近的使用感受是：原生Codex时常显得“降智”，清楚交代任务后仍得投入不少prompt engineering；但它能动手完成整段工作的生态位又很难替代。新八条希望把人的体谅、判断与担当放进智能体的工作方式：听懂实际目的，找到更好办法，愿意拿主意，按真实使用体验验收，也能把成果交代清楚。
-
-这些是作者的使用感受与设计动机。具体落实为可观察的行为：第4条主动给判断和可行路径，第8条减少防御与免责铺垫、先说结果和建议；初版曾用「较原风格减少约 80%」表达厌倦防御式口吻的程度，并非已测指标。新版本看实际能否少让用户绕一步，准确的风险和证据仍应保留。
-
-使用习惯由使用者选择：汇报强度、语气、实际接入和额度预留线写进项目偏好。API/中转以实际服务预算为准，计划额度只在来源确认后使用；八条协作与阶段交接共同适用。
-
-## 使用场景扩大了
-
-作者先指出通行的 AI 编程八荣八耻并不完全适合自己的使用需求。当时的工作不只修改代码，还包括研究、课程材料、网页、视频和电脑操作。对规则的要求随之扩展：需要查现成经验、理解受众、检验实际作品，也需要清楚的交接和持续沟通。
-
-“使用场景扩大”是早期项目范围的概括；上面的近期使用感受属于后续设计背景。
-
-## 目标要尊重，方法要判断
-
-2026-10-21 的用户原话：
-
-> 我说的不一定对，可能只是提供一个示例或者方向，如果你一味执行而不做质疑或者自主变通则会出现问题
-
-它要求区分明确目标、硬约束和候选方法。代理应在授权内承担常规判断，有依据地质疑、调整方法；不把每个细节推回用户，也不擅自改变目标。
-
-## 各条要有自己的职责
-
-后续讨论将容易重叠的几组要求分开：
-
-- 目标管成功是什么，判断管方法和决策权。
-- 查证管陈述是否有依据，验收管实际产物是否达到用途。
-- 接续管中断时怎样交接，成本管下一步是否值得投入，汇报管用户能否看见过程和限制。
-
-由此形成目标、证据、复用、判断、验收、接续、成本和沟通八个独立职责，分别约束不同问题，不互相替代。例如如实说明“已导出”解决了陈述有据的问题，仍需要另做成品验收；保存了进度，也仍要判断继续投入是否值得。
-
-## 长任务必须有可读的收尾
-
-同日另一条用户原话：
-
-> 绝对不能出现额度耗尽却没有给我看的报告总结式输出的现象
-
-原消息还要求阶段文字汇报、减少黑盒，以及一次授权后的可靠接续。由此把提前留额度、保存成果、给人看的报告和核验恢复机制连起来。当时核查发现，现有 `resume` 只展示历史，没有建立自动唤醒；用户需要的能力与已经实现的机制必须分开。
-
-## 从本机约定到可安装 skill
-
-公开包把这些偏好拆成三部分：`AGENTS.md` 中长期带入的约定、`SKILL.md` 与按需参考资料，以及实际额度/交接工具。安装器另补上项目规则备份和标记块合并。
-
-这也是一种个人管理偏好：目的明确、方法给空间、成品按实际用途验收、过程与中断有交代。使用者可以调整报告频率、阈值和项目细则，保留适合自己的部分。
+The public Codex package separates durable `AGENTS.md` rules, `SKILL.md` and on-demand references, and the quota/handoff tools. The installer adds backup and managed-block updates. Users can adjust reporting, thresholds, and project rules.

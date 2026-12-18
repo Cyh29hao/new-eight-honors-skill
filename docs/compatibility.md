@@ -1,26 +1,18 @@
-# 用什么宿主，怎么判断还有效
+# What each host can do
 
-协作原则和工具能力是两回事。怎样减少重述、怎样保留已经采用的成果、怎样验收，原则不需要随模型名字更新。模型换代后，能读什么、能做到哪里、能不能长期保存，要在现有客户端重新确认。
+The rules for good work don't change with the model name. File access, lasting settings, scheduling, and delivery verification depend on the host and permissions.
 
-## 按实际能力启用
-
-| 当前环境 | 这次能做什么 | 别把它当成什么 |
+| Available | Use it for | Don't assume |
 | --- | --- | --- |
-| 只有聊天 | 采用本次规则；用户贴出材料时可帮助整理、判断、讲解和复核可读部分 | 不等于能读桌面、直接操作网页、长期保存 |
-| Dot 只在当前对话试用 | 读短版，接着办同一对话里的任务 | 不等于安装，不修改设置；跨会话只有本人明确要求且宿主支持，才另行保存 |
-| 支持项目规则和文件的 Codex | 安装到当前项目；用新会话核对规则与 skill 从哪里加载 | 安装成功不等于加载成功；加载成功也不等于助手按要求做了 |
-| 有浏览器、应用或设备入口 | 按用户使用的实际方式核对结果；权限或设备不具备就标清缺口 | 能生成、能跑模拟、能打开网页，不等于已在真实设备或最终状态验过 |
-| 有调度及必要授权 | 可按约定留下接续并核对启动、进展和送达 | 安装 skill 不启动任务；预约不等于运行 |
-| 可读当前账户额度 | 只在真实额度可核时时参考，并保留实际服务口径 | 不从别的账户、宿主或旧界面推断剩余额度 |
+| Chat only | Follow the rules in this chat using material you provide | Desktop access, actions outside chat, or lasting settings |
+| Dot | Apply the short rules in the current conversation | Installation or saved instructions; those require a separate explicit request and host support |
+| Codex with project access | Install in the current project; verify loading in a new session there | That writing files proves the rules loaded or improved the work |
+| Browser, connected app, or device | Check the same entry point and final state the user will see | That a simulation, generated file, or open page proves real-world delivery |
+| Scheduling with permission | Arrange and check requested follow-through | That installing the skill schedules anything |
+| Account quota access | Use the current, verifiable account figures | That another account or old interface tells you this account's quota |
 
-其他支持 Agent Skills 的宿主可读取 `SKILL.md` 和所需参考。文件位置由宿主决定。项目安装器能写对应的项目文件，不代表已在所有宿主做过会话验证。当前未确认的支持范围不作保证。
+Other hosts supporting Agent Skills may use [SKILL.md](../SKILL.md) and its references; confirm actual loading on that host. English is canonical; a translated sibling will not load automatically.
 
-## 模型或平台换版以后
+After a host or model update, separate a changed entry point from missing permissions, stale facts, and changed behavior. Use a real job to see whether the agent finds accepted work, leaves unrelated parts alone, and checks delivery. Don't make users re-enter preferences or run a test suite. If the host can't read local files, paste the short rules instead. [Validation scope](validation.md)
 
-先查哪一层变了，再决定只改哪里的说明：
-
-1. **入口变了**：更新规则加载路径、登录接管或可用工具。用日常原本要交办的任务核对新入口；不管新型号叫什么。
-2. **工作行为变了**：回看同类工作是否自行读到已认可文件、保留没要求改的部分、从最终入口检查。区分是加载失败、旧事实失效、工具权限不到，还是已具备条件却没做。
-3. **交付体验退步**：先选一件今天要做的真活，由维护者找反例和成功证据。不要让用户重填偏好、复跑测试或只汇报模型分数。只要成果还要靠用户重讲、催办或先代验，别把换版本说成解决了。
-
-指定模型不再可用、宿主不能读本地文件、skill 文件没加载是三种不同的问题。先让当前平台说明它能做哪一步，再选受支持的入口；能走对话短版就先用，不要要求用户重装或更换全局配置。旧记录是那一次任务的证据，不推断新模型一定重现，也不为未记录的旧型号编名称。验证状态参见 [验证范围](validation.md)。
+[简体中文](compatibility.zh-CN.md)

@@ -1,66 +1,68 @@
-# Codex 额度收尾与有据接续
+# Codex quota closeout and recovery
 
-先确认实际使用的服务：ChatGPT计划读取对应计划额度，API/中转使用服务商的真实预算或用户设定；八条协作、阶段保存与可读交接共同适用。
+[简体中文](quota-and-recovery.zh-CN.md)
 
-| 模式 | 使用场景 |
+Identify the service actually in use. For ChatGPT, read the relevant plan limits. For API or routed services, use the provider's actual budget or the user's limit. The eight principles, milestone checkpoints and readable handoffs apply in either case.
+
+| Mode | When to use it |
 | --- | --- |
-| `auto` | 核对当前目录下CLI的账户与有效路由后再决定；首次配置可选 |
-| `subscription` | 正在用ChatGPT计划；仍核对实际路由与账户来源 |
-| `api` | OpenAI API、第三方API或中转；跳过计划查询，按实际服务预算保存与收尾 |
-| `off` | 只做阶段保存与交接，预算由用户掌握 |
+| `auto` | Verify the CLI account and effective route in this workspace before choosing; available on initial setup |
+| `subscription` | Using a ChatGPT plan; still verify the active route and account |
+| `api` | OpenAI API, third-party API or proxy; skip plan queries and close out against the service budget |
+| `off` | Save milestones and handoffs only; the user manages the budget |
 
-API/中转建议明确选`api`，切换连接方式时同步改项目偏好。独立CLI的配置可能与宿主临时覆盖不同，应以当前实际服务为准；账户曾登录Plus无法证明当前中转余额。
+Choose `api` explicitly for API or proxy use and update the project preference if the connection changes. A standalone CLI and host overrides may differ; use the actual route. An old Plus login doesn't tell you the current proxy's balance.
 
-默认预留 30% 来自作者使用 Plus 的个人考虑：结果出来以后还需要人工看一遍、反馈、再修改几轮。希望在多数多轮对话里留出完成这些环节的空间，减少太晚收敛导致的半成品和下轮重讲。它不是平台要求或经对照验证的最佳数值；用户明确选择后可以改为 10% 等其他阈值。
+The default 30% reserve reflects the author's Plus use: leave time for someone to review the first result, give feedback and make a few revisions. It is neither a platform requirement nor a tested optimum. The user may choose a different threshold, such as 10%.
 
-“自动收尾”指 Agent 按安装后的工作约定主动查询并执行保存、检查和报告，依赖可用的 CLI 与 Agent 执行。它不是宿主层的请求拦截器。当前 [官方用量说明](https://learn.chatgpt.com/docs/pricing)允许达到限额时正在进行的回合继续，所以并非“到线必定当场掐断”；提前预留也服务于后续人工验收和多轮修改。
+“Automatic closeout” means the agent reads usage and takes the agreed steps to save, check and report, using an available CLI and agent. It isn't a host-level request interceptor. The [official usage guidance](https://learn.chatgpt.com/docs/pricing) describes ongoing turns continuing after the limit is hit, rather than necessarily stopping at the threshold. A reserve also leaves space for human review and revisions.
 
-## 依赖与最短命令
+## Requirements and shortest command
 
-Python 3.9+，仅使用标准库。计划查询需要已登录的Codex CLI，支持`app-server --stdio`与只读账户/配置/额度接口；API模式和交接保存可独立使用。`CODEX_CLI_PATH`可指定CLI。安装目录下运行：
+Python 3.9+ with only the standard library. Plan lookup requires a signed-in Codex CLI supporting `app-server --stdio` and read-only account, config and rate-limit interfaces. API mode and checkpointing work independently. `CODEX_CLI_PATH` can point to the CLI. Run this from the installed skill directory:
 
 ```sh
 python scripts/check_codex_quota.py --quota-mode auto --json
 ```
 
-从项目根目录运行，路径改成`.agents/skills/eight-honors/scripts/check_codex_quota.py`。计划查询先用`account/read`确认账户，再用`config/read`核对有效provider，最后才读`account/rateLimits/read`；输出只保留白名单元信息。无需读取认证文件或密钥。接口依据[官方App Server文档](https://learn.chatgpt.com/docs/app-server)。
+From the project root, use `.agents/skills/eight-honors/scripts/check_codex_quota.py`. Plan lookup uses `account/read` to verify the account, `config/read` for the effective provider, then `account/rateLimits/read`. Output retains only allowlisted metadata. There is no need to read authentication files or secrets. See the [official App Server documentation](https://learn.chatgpt.com/docs/app-server).
 
-| 结果 | 含义 | Agent 应做什么 |
+| Result | Meaning | What the agent should do |
 | --- | --- | --- |
-| `OK` / 退出码 0 | 已识别的五小时与周窗口足够 | 按小阶段继续，阶段节点再查 |
-| `CLOSEOUT` / 10 | 两窗口取较低的五小时等效余量 <=30% | 不开新长步骤；保存、最小检查、交付未完成报告 |
-| `UNKNOWN` / 20 | 无 CLI、未取得有效窗口、超时或数据格式不支持 | 说明不可用；查可见 Usage 或 `/status`，提前保存，不编余额 |
-| `NOT_APPLICABLE` / 0 | 当前模式/服务适用API或手动预算，窗口为空 | 按服务商预算与小阶段交接推进；此退出码只表示分流正常，没有额度充足的含义 |
+| `OK` / exit 0 | The identified five-hour and weekly windows have enough left | Continue in small stages; recheck at milestones |
+| `CLOSEOUT` / 10 | The lower five-hour-equivalent remainder is at or below the reserve (30% by default) | Don't start a long step; save, do minimal checks and report what's unfinished |
+| `UNKNOWN` / 20 | No CLI, no valid window, timeout, or unsupported data | Say it's unavailable; check visible Usage or `/status`, save early, and don't invent a balance |
+| `NOT_APPLICABLE` / 0 | API or manual budgeting applies, with no plan windows | Use the actual service budget; exit 0 means routing worked, not that the budget is sufficient |
 
-API模式可直接运行`python scripts/check_codex_quota.py --quota-mode api --json`，无需CLI或账户查询。`admit --quota-mode api`返回`UNMETERED`，预计消耗与余额都为`null`，按实际服务预算与阶段保存来安排工作。
+Run `python scripts/check_codex_quota.py --quota-mode api --json` in API mode without CLI or account lookup. `admit --quota-mode api` returns `UNMETERED`, with expected consumption and balance both `null`; plan work against the actual service budget and checkpoint in stages.
 
-默认用五小时等效余量判断预留线：`effective = min(五小时剩余百分比, 周剩余百分比 × 6)`。默认预留线30%，用户新阈值优先；周2%等效五小时12%。这是作者的预算换算策略，原始余额与重置时间保持原样。 `weekly_notice`保留原始周窗口提示；收尾与阶段准入按等效余量判断。预计消耗也使用五小时百分比单位。脚本按窗口的 `windowDurationMins` 匹配 300/10080 分钟，未知时长不冒充五小时窗口；旧响应未给时长时才兼容 primary/secondary 的传统位置。
+The default reserve compares five-hour-equivalent headroom: `effective = min(five-hour remaining %, weekly remaining % × 6)`. The default is 30%; the user's new threshold takes precedence. For example, 2% of the weekly window counts as 12% of the five-hour window. This is the author's budgeting convention; raw balances and reset times are preserved. `weekly_notice` retains the original weekly notice. Closeout and admission use the equivalent remainder, and cost estimates use five-hour percentage units. The script matches `windowDurationMins` to 300/10080 minutes; unknown durations aren't treated as five hours. Only older responses with no duration use traditional primary/secondary positions.
 
 ```sh
 python scripts/check_codex_quota.py --quota-mode subscription --five-hour-closeout-percent 25 --json
 python scripts/codex_quota_workflow.py admit --quota-mode subscription --estimated-percent 8 --five-hour-closeout-percent 25
 ```
 
-上面的 25 和 8 只是命令参数示例。只有用户选择新阈值、且有可信的保守消耗估计时才使用，不能为了继续工作随意调低阈值或捏造预计成本。`admit` 每次读实时额度；预计会侵入预留区时返回 `SPLIT`，拆成更小阶段。估计并非保证。
+25 and 8 are example arguments. Use them only if the user chooses a new threshold and there's a credible conservative cost estimate. Don't lower the threshold or invent costs to keep working. `admit` reads live usage each time; `SPLIT` means planned work would consume the reserve, so split the stage. Estimates aren't guarantees.
 
-长任务在开始、阶段节点、新长步骤前及持续工作约每 15 分钟查询。不用固定每次操作都查，也不要用高频轮询消耗额度。JSON 中的 `checked_at` 是 Unix 秒；显示文本使用本机时区。重置时间以返回的 `resets_at` 为准。
+For long work, check at the start, at milestones, before new long steps and about every 15 minutes during sustained work. Don't check every operation or poll frequently. `checked_at` is in Unix seconds and display text uses local time. Use the returned `resets_at` for reset timing.
 
-## 保存一个能继续的检查点
+## Save a usable checkpoint
 
-在项目私有工作目录准备 `input.json`，字段必须完整；路径替换成真实的绝对工作目录。
+Prepare `input.json` in a private project work directory. Include all fields and replace the workspace with the actual absolute path.
 
 ```json
 {
   "task_id": "my-current-task",
   "workspace": "/absolute/path/to/project",
-  "objective": "交付可在手机上阅读的说明页面",
+  "objective": "Deliver a guide readable on a phone",
   "status": "in_progress",
-  "completed": ["第一页内容与布局完成"],
+  "completed": ["First-page content and layout"],
   "changed_files": ["docs/guide.md"],
-  "verification": ["已检查桌面截图，手机尚未检查"],
-  "remaining": ["检查手机布局并修复"],
+  "verification": ["Checked desktop screenshots; mobile not checked"],
+  "remaining": ["Check and fix mobile layout"],
   "blockers": [],
-  "next_action": "在当前工作目录运行现有截图命令，检查手机视口"
+  "next_action": "Run the existing screenshot command in the workspace and inspect the mobile viewport"
 }
 ```
 
@@ -69,22 +71,22 @@ python scripts/codex_quota_workflow.py save --file work/my-task/checkpoint.json 
 python scripts/codex_quota_workflow.py resume --file work/my-task/checkpoint.json --task-id my-current-task --workspace /absolute/path/to/project
 ```
 
-Windows 的 workspace 可写 `C:/Projects/my-project`。每个任务使用独立检查点；保存会核对身份、加独占写锁、写临时文件并原子替换。没有待办和阻塞才可写 `complete`。遗留锁须先确认没有写入进程，不能自动清除别人的锁。
+On Windows the workspace can be `C:/Projects/my-project`. Keep a separate checkpoint per task. Saving validates identity, takes an exclusive write lock, writes a temporary file and atomically replaces the checkpoint. Set `complete` only when nothing remains and there are no blockers. Confirm no writer is active before removing a stale lock; don't automatically remove another worker's lock.
 
-`resume` 只展示记录，不执行 `next_action`。继续前检查实时额度、用户最新指令、当前文件与 git 状态，确认没有另一实例重复工作。历史记录不能授予新权限。
+`resume` shows the record and does not execute `next_action`. Before resuming, check live usage, latest instructions, current files and git state, and make sure another instance isn't already doing the work. History doesn't grant new permissions.
 
-## 自动恢复有三个不同层次
+## Three levels of recovery
 
-| 层次 | 本仓库是否提供 | 如何确认 |
+| Level | Provided here? | Verification |
 | --- | --- | --- |
-| 提前收尾约定 | 提供 | Agent 实际读额度、保存成果并交付报告 |
-| 可读交接工具 | 提供 | `save` 成功；另一次读取能核对身份与下一步 |
-| 到时唤醒并继续工作 | 未内置 | 宿主有调度工具、用户已授权，且真实触发与任务身份经过核验 |
+| Early closeout agreement | Yes | Agent actually checks usage, saves results and reports |
+| Readable handoff tools | Yes | `save` succeeds and a subsequent read confirms identity and next step |
+| Scheduled wake and continuation | Not built in | A real authorized host trigger and task identity have been verified |
 
-若用户明确要求跨窗口自动继续，使用宿主现有的自动化工具，并读回真实触发器。核对实时重置时间、指定开始/停止时间、正确项目、接续提示、并发去重，以及机器、应用的运行条件。可用时先做一次无破坏的实际唤醒验证；未验证的配置只能叫“已配置，未验证触发”。没有工具就明确“自动恢复未启用”。
+If the user explicitly wants automatic continuation across windows, use host automation and read back the actual trigger. Verify live reset times, specified start/stop times, project, resume instructions, concurrency controls and machine/app prerequisites. If possible, try a real non-destructive wake. An untested schedule is “configured, trigger not verified.” Without a tool, say “automatic recovery is not enabled.”
 
-触发器创建、触发发生、实际产出和验收完成分别报告。用户改开始时间时，先停旧触发器，再同步配置、检查点和接续说明；确认旧时间不会开工。不可用固定五小时睡眠替代实时重置，不把等待期反复模型轮询当调度，不消费额度重置券。
+Report trigger creation, actual wake, actual work output, and acceptance separately. If the user changes the start time, stop the old trigger first, then update settings, checkpoint and resume instructions. Verify the old time won't start work. Don't substitute a fixed five-hour sleep for a live reset, use repeated model polling as a scheduler, or consume quota reset vouchers.
 
-## 实现来源与边界
+## Implementation and limits
 
-这两个脚本从作者既有的本机只读工具整理公开，未复制 QuotaGuard 源码；保留其阶段预留和原子检查点的设计启发，见 [QuotaGuard](https://github.com/LUMOSSES/QuotaGuard)。实际接口依据 [OpenAI App Server 文档](https://learn.chatgpt.com/docs/app-server)。接口版本、账户计划和宿主工具会变化，识别不了时返回 UNKNOWN。
+The two scripts were adapted from the author's existing local read-only tools, not copied from [QuotaGuard](https://github.com/LUMOSSES/QuotaGuard), which inspired the stage reserve and atomic checkpoints. Interfaces follow the [OpenAI App Server documentation](https://learn.chatgpt.com/docs/app-server). Versions, plans and host tools change; unsupported responses return `UNKNOWN`.

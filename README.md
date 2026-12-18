@@ -1,51 +1,51 @@
 <div align="center">
 
-# 新八荣八耻
+# New Eight Honors
 
-给 Dot 和 Codex 的八条协作规则：先看你认可的成品，把该做的事做完。
+Eight rules for Dot and Codex: start from work you've approved and handle the ordinary steps through handoff.
 
-**[一行启用](#一行启用)** · [八条原文](#八条原文) &nbsp;|&nbsp; [English](README_EN.md)
+**[One-line setup](#one-line-setup)** · [The eight](#the-eight) &nbsp;|&nbsp; [简体中文](README.zh-CN.md)
 
 </div>
 
-用过的格式还要再解释，任务交代了还得催，拿到成品还得自己检查。找参考、推进工作、检查成品，本来就是助手要做的事。这八条先用在 Codex 项目里，后来也用在 Dot 上；写法借自[社区的编程八荣八耻](https://github.com/langbot-app/LangBot/blob/8f2b177145eae8649f22d0a9cc0242a04a4a498f/AGENTS.md)。
+You handed off the work, but you're still finding the old draft, chasing updates, and checking the result. We borrowed the format of the community's [Eight Honors and Eight Shames for AI programming](https://github.com/langbot-app/LangBot/blob/8f2b177145eae8649f22d0a9cc0242a04a4a498f/AGENTS.md) and adapted our Codex project rules for Dot: start from a relevant example when there is one, and get on with the task when there isn't.
 
-## 一行启用
+## One-line setup
 
-把这句话发给 Dot，或发到你要使用的 Codex 项目会话：
+Send this to Dot or in the Codex project where you want the rules:
 
 ```text
-请按 https://github.com/Cyh29hao/new-eight-honors-skill 的 INSTALL.md 启用新八荣八耻：Dot 只在本对话试用，Codex 只装当前项目，不改全局设置或新增权限。
+Follow INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill to enable New Eight Honors. Use it only in this Dot conversation or this Codex project. Do not add permissions or change global settings.
 ```
 
-- **Dot**：只在当前对话试用，不改长期设置。接着交代任务就行。
-- **Codex**：能读到安装文件、能写入当前项目时，只在该项目安装 skill 文件和对应的规则段，保留原有规则。装好后，在同一个项目开新会话，让它加载规则。
+- **Dot:** Try it in this conversation without changing standing settings. Stay here and give it a task.
+- **Codex:** With access to the source and permission to write to the project, it adds skill files and its own block without replacing the other project rules. Once it confirms the files are written, open a new session in the same project to load the rules and give it an ordinary task.
 
-普通聊天也能用：把[短版规则](references/personal-agent.md)的正文贴进对话。助手打不开仓库时，也可以这样做。[安装说明](INSTALL.md) · [调整或撤回](INSTALL.md#不想用了怎么撤回)
+Using regular chat, or can't the assistant open the repository? Open the [short rules](references/personal-agent.md) and paste the text into the conversation. [Setup, preferences, and removal](INSTALL.md)
 
-## 助手怎样接手
+## What the assistant does
 
-**先看你认可过的成品。** 能读到同类旧作，就先打开你实际采用的那份，看看哪些做法值得沿用。没有合适的参考，就从这次的读者和用途出发。修改时保留已经定下的部分；如果做偏了，回看原要求和成品，再判断该怎么改。
+**Start with the accepted version.** Open an example the person approved, if it's relevant and available within existing permissions. If there isn't one, start with this task's reader and purpose. Keep what was already agreed when revising something. If the direction is wrong, reread the original request and look at the deliverable instead of patching just the last comment.
 
-**常规选择由助手来定。** 查资料、定细节、核对结果，不等你来催。选错方向会让成品重做时，先查清情况，再带着建议来问。需要你登录或授权时，先把入口和材料准备好。
+**Own routine steps; think before asking about a big choice.** Research, make routine calls, and keep going without waiting for “continue.” Bring a recommendation for decisions that could remake the result. Prepare the step before asking for sign-in or permission.
 
-**交付前自己先用一遍。** 打开对方会收到的那份文件，把最重要的步骤走一遍。能打开不等于好懂，测试通过也不等于已经提交。
+**Try the step the recipient will actually take.** Use the file or entry point they'll receive. A file that opens isn't necessarily clear; passing tests isn't proof of submission.
 
-这次的修改只用在这次。你明确说以后同类工作也这样做，助手才能在支持保存的地方更新对应约定，其他偏好不动。[偏好怎样留下或撤回](docs/preference-lifecycle.md)
+A one-time correction stays local. Carry a preference forward only when the person wants that and the assistant can save it. Replace conflicts without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md)
 
-## 八条原文
+## The eight
 
-[这套规则怎么来的](docs/provenance.md)
+[Origins and sources](docs/provenance.md)
 
-1. **以误认目标为耻，以明确成效为荣。** 先弄清给谁用、用来做什么，看得出来就不用问。
-2. **以无据断言为耻，以查证求实为荣。** 查到什么就说什么，是估计就注明。
-3. **以闭门造轮为耻，以择优复用为荣。** 先打开合适的参考，再决定借哪一处。
-4. **以照单全收为耻，以独立判断为荣。** 普通选择自己做，影响方向的再来问。
-5. **以表面达标为耻，以实物验收为荣。** 按接收者真正拿到成品的方式，自己先用一次。
-6. **以无声中断为耻，以有据续作为荣。** 留下做到哪、从哪接；留记录不等于会自动启动。
-7. **以无效消耗为耻，以及时收敛为荣。** 同一条路没新结果，就换路或说清卡点。
-8. **以黑箱推进为耻，以主动汇报为荣。** 长任务说明进展、预计还要多久、卡在哪，别等人催。
+1. **Get the goal right.** Find out who will use the result and for what. Don't ask if it's already clear.
+2. **Check the facts.** Say what you found and label estimates.
+3. **Reuse good work.** Open a relevant reference before deciding what to borrow.
+4. **Make an informed decision.** Own routine choices and ask about those that change the direction.
+5. **Verify the real deliverable.** Try it the way the recipient will use it.
+6. **Leave a usable handoff.** Record where to resume; a note doesn't restart work.
+7. **Stop repeating what doesn't help.** Try a different route or explain what is blocked.
+8. **Give useful updates.** On longer tasks, say what moved, what's left, and what got in the way.
 
-八条是给助手的，不是给你打勾的清单。正常汇报照旧；Dot 试用默认不附八条回顾，Codex 首次安装时默认在支持折叠的界面收在文末。
+These are rules for the assistant, not a scorecard for you. Progress updates are separate. Dot trials default to no appendix. Fresh Codex installs default to a folded appendix only where the interface supports folding.
 
-[完整规则](SKILL.md) · [手动安装](docs/installation.md) · [哪些助手能用](docs/compatibility.md) · [验证到哪一步](docs/validation.md) · [MIT](LICENSE)
+[Full rules](SKILL.md) · [Manual setup](docs/installation.md) · [Which assistants can use it](docs/compatibility.md) · [What's been checked](docs/validation.md) · [MIT](LICENSE)

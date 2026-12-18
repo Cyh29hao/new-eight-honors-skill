@@ -1,9 +1,11 @@
-# 如果要分享
+# Sharing this project
 
-> 新八荣八耻是给 Dot 和 Codex 的八条协作规则。它想减少一件具体的麻烦：活已经交给助手，你还要提醒它看旧稿、催进度，替它检查第一稿。感兴趣就打开 README，照着一行说明启用，接着做你本来要做的事。
+[简体中文](sharing.zh-CN.md)
+
+> New Eight Honors is a set of eight working rules for Dot and Codex. It's meant to reduce a specific kind of work: reminding your agent to look at an old draft, chasing progress, or checking its first draft for it. Open the README, use the one-line setup, and carry on with the work you already wanted to do.
 >
 > https://github.com/Cyh29hao/new-eight-honors-skill
 
-展示真实工作时，先征得涉及资料的人的同意，只保留看得懂且可以公开的部分。旧 Codex 实录可单独读，不需要它才能启用。Stars 说明有人关注；常用的工作少返工，才说明规则有用。
+Before sharing real work, get consent from the people whose materials are involved. Keep only what can be shared and understood on its own. The [old Codex record](../CODEX_HISTORY_EN.md) is optional reading, not part of setup. Stars tell you that people noticed; less rework on recurring tasks tells you whether the rules help.
 
-旧海报和旧首页素材留档，不作为当前介绍。
+The old poster and homepage assets are kept as historical material, not the current introduction.

@@ -4,7 +4,7 @@
 
 Eight rules for Dot and Codex: start from work you've approved and handle the ordinary steps through handoff.
 
-**[One-line setup](#one-line-setup)** · [The eight](#the-eight) &nbsp;|&nbsp; [简体中文](README.md)
+**[One-line setup](#one-line-setup)** · [The eight](#the-eight) &nbsp;|&nbsp; [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -21,7 +21,7 @@ Follow INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill to enabl
 - **Dot:** Try it in this conversation without changing standing settings. Stay here and give it a task.
 - **Codex:** With access to the source and permission to write to the project, it adds skill files and its own block without replacing the other project rules. Once it confirms the files are written, open a new session in the same project to load the rules and give it an ordinary task.
 
-Using regular chat, or can't the assistant open the repository? Open the [short rules](references/personal-agent.md#english-fallback) and paste the text into the conversation. [Setup, preferences, and removal](INSTALL.md#for-english-speaking-agents)
+Using regular chat, or can't the assistant open the repository? Open the [short rules](references/personal-agent.md) and paste the text into the conversation. [Setup, preferences, and removal](INSTALL.md)
 
 ## What the assistant does
 
@@ -31,7 +31,7 @@ Using regular chat, or can't the assistant open the repository? Open the [short 
 
 **Try the step the recipient will actually take.** Use the file or entry point they'll receive. A file that opens isn't necessarily clear; passing tests isn't proof of submission.
 
-A one-time correction stays local. Carry a preference forward only when the person wants that and the assistant can save it. Replace conflicts without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md#english)
+A one-time correction stays local. Carry a preference forward only when the person wants that and the assistant can save it. Replace conflicts without dropping what still works. [How preferences carry over](docs/preference-lifecycle.md)
 
 ## The eight
 

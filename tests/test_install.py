@@ -109,12 +109,12 @@ class ProjectInstallTests(unittest.TestCase):
             "quota_mode": "api", "report_mode": "milestones", "tone": "neutral",
             "five_hour_closeout_percent": 15,
         })
-        self.assertIn("### 本项目选择", text)
-        self.assertIn("优先于本块和 skill", text)
-        self.assertIn("API/中转；跳过 ChatGPT 计划百分比判断", text)
-        mode_line = next(line for line in text.splitlines() if line.startswith("- 汇报方式（`report_mode=milestones`）"))
-        self.assertIn("开工和过程简报不附", mode_line)
-        self.assertIn("确有实质结果时", mode_line)
+        self.assertIn("### Project choices", text)
+        self.assertIn("take priority over skill defaults", text)
+        self.assertIn("Do not use ChatGPT plan percentages", text)
+        mode_line = next(line for line in text.splitlines() if line.startswith("- Reporting (`report_mode=milestones`)"))
+        self.assertIn("Omit the appendix from acknowledgments and progress updates", mode_line)
+        self.assertIn("only when there is a substantive result", mode_line)
         self.assertIn("--quota-mode api --five-hour-closeout-percent 15", text)
         self.assertEqual(text.count("EIGHT-HONORS:"), 2)
         for name in installer.RUNTIME_FILES:
@@ -147,7 +147,7 @@ class ProjectInstallTests(unittest.TestCase):
             "five_hour_closeout_percent": 12,
         })
         self.assertTrue(self.rules.read_text(encoding="utf-8").startswith("My project rules\n"))
-        self.assertIn("用自然直白的话说明结果和建议", self.rules.read_text(encoding="utf-8"))
+        self.assertIn("State the result and recommendation plainly", self.rules.read_text(encoding="utf-8"))
 
     def test_default_folded_and_existing_full_stays_full(self):
         fresh = self.install()
@@ -164,9 +164,9 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertEqual(changed["preferences"]["tone"], "neutral")
         text = self.rules.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("Keep this project rule.\n"))
-        mode_line = next(line for line in text.splitlines() if line.startswith("- 汇报方式（`report_mode=folded`）"))
-        self.assertIn("须确认界面能折叠", mode_line)
-        self.assertIn("开工回执、过程简报、提问和简单问答不附", mode_line)
+        mode_line = next(line for line in text.splitlines() if line.startswith("- Reporting (`report_mode=folded`)"))
+        self.assertIn("interface supports folding", mode_line)
+        self.assertIn("Omit it from acknowledgments, progress updates, questions, and quick answers", mode_line)
         self.assertFalse(self.install()["changed"])
 
     def test_preferences_dry_run_reports_choices_and_keeps_every_byte(self):
@@ -184,7 +184,7 @@ class ProjectInstallTests(unittest.TestCase):
         text = text.replace("`quota_mode=auto`", "`quota_mode=api`")
         text = text.replace("`report_mode=folded`", "`report_mode=concise`")
         text = text.replace("`tone=direct`", "`tone=neutral`")
-        text = text.replace("五小时等效余量 30%", "五小时等效余量 11%")
+        text = text.replace("five_hour_closeout_percent=30", "five_hour_closeout_percent=11")
         self.rules.write_text(text, encoding="utf-8")
         result = self.install()
         self.assertEqual(result["preferences"], {
@@ -510,8 +510,8 @@ class ProjectInstallTests(unittest.TestCase):
                          (PACKAGE / "SKILL.md").read_bytes())
         self.assertTrue((self.skill / "SKILL.md").read_bytes().endswith(b"Updated release.\n"))
 
-    def _legacy_layout(self):
-        previous = {name: (PACKAGE / name).read_bytes() for name in installer.LEGACY_RUNTIME_FILES}
+    def _legacy_layout(self, runtime=None):
+        previous = {name: (PACKAGE / name).read_bytes() for name in (runtime or installer.LEGACY_RUNTIME_FILES)}
         for name, data in previous.items():
             target = self.skill / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -538,6 +538,32 @@ class ProjectInstallTests(unittest.TestCase):
         reference = "references/aligned-work.md"
         self.assertEqual((self.skill / reference).read_bytes(), (PACKAGE / reference).read_bytes())
         self.assertFalse((Path(result["backup_path"]) / "skill" / reference).exists())
+        self.assertFalse(self.install()["changed"])
+
+    def test_bilingual_upgrade_reads_previous_chinese_preference_block(self):
+        self._legacy_layout(installer.PRE_BILINGUAL_RUNTIME_FILES)
+        prefix = b"# Keep original project instructions.\r\n"
+        old = ("<!-- EIGHT-HONORS:START -->\r\n"
+               '<!-- eight-honors-preferences: {"five_hour_closeout_percent": 15, "quota_mode": "api", "report_mode": "folded", "tone": "neutral"} -->\r\n'
+               "- \u8fde\u63a5\u4e0e\u989d\u5ea6\uff08`quota_mode=api`\uff09\uff1a\u539f\u6709\u9879\u76ee\u9009\u62e9\u3002\r\n"
+               "- \u6c47\u62a5\u65b9\u5f0f\uff08`report_mode=concise`\uff09\uff1a\u7528\u6237\u6539\u8fc7\u7684\u53ef\u89c1\u9009\u9879\u3002\r\n"
+               "- \u8868\u8fbe\u65b9\u5f0f\uff08`tone=neutral`\uff09\uff1a\u4e2d\u6027\u3002\r\n"
+               "- \u8ba1\u5212\u9884\u7559\u7ebf\uff1a\u4e94\u5c0f\u65f6\u7b49\u6548\u4f59\u91cf 11%\uff08\u6cbf\u7528\u73b0\u6709\u8bbe\u7f6e\uff09\u3002\r\n"
+               "<!-- EIGHT-HONORS:END -->\r\n").encode("utf-8")
+        self.rules.write_bytes(prefix + old)
+        before = snapshot(self.project)
+        preview = self.install(dry_run=True)
+        self.assertEqual(snapshot(self.project), before)
+        self.assertTrue(preview["skill_changed"])
+        result = self.install()
+        self.assertEqual(result["preferences"], {
+            "quota_mode": "api", "report_mode": "concise", "tone": "neutral",
+            "five_hour_closeout_percent": 11,
+        })
+        self.assertTrue(self.rules.read_bytes().startswith(prefix))
+        self.assertEqual(self.rules.read_bytes().count(installer.START), 1)
+        for name in installer.TRANSLATION_FILES:
+            self.assertEqual((self.skill / name).read_bytes(), (PACKAGE / name).read_bytes())
         self.assertFalse(self.install()["changed"])
 
     def test_legacy_install_still_refuses_a_modified_runtime_file(self):
