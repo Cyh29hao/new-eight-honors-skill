@@ -1,64 +1,31 @@
-<div align="center">
+# New Eight Honors
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/editorial-en-mobile.png" />
-  <img src="assets/editorial-en.png" alt="New Eight Honors | I don't want to manage my AI." width="960" />
-</picture>
+Working rules for Dot and Codex. When the assistant takes on a familiar task, it checks work you’ve already approved. When it needs you to make a decision, it reads the relevant material first and comes with a recommendation.
 
-[Get started](#paste-this-into-your-ai)　·　[The eight](#eight-working-rules)　·　[中文](README.md)
+[简体中文](README.md) · [Setup guide](INSTALL.md#for-english-speaking-agents) · [Working rules](SKILL.md)
 
-</div>
+## Quick start
 
-I hand off the work, then end up digging out the old draft, chasing progress, and telling the assistant what to do first. We got it right last time. Why am I explaining it all again? New Eight Honors gives the assistant a way to start. Over time, it should learn what works for you.
-
-## Paste this into your AI
+Paste this into your assistant:
 
 ```text
 Enable New Eight Honors by following INSTALL.md at https://github.com/Cyh29hao/new-eight-honors-skill
 ```
 
-In **Dot**, keep going in the same chat. No settings change. In **Codex**, once it’s installed, open a new session in the same project. [Installation and help](INSTALL.md#for-english-speaking-agents)
+- **Dot:** Applies only in the current conversation. Nothing is installed, and standing settings don’t change. Continue in the same chat.
+- **Codex:** Installs in the current project, without changing global settings. After setup, start a new session in that project.
 
-Then hand it a job you already need done. If there’s an earlier draft, see whether it looks for it before you point it out.
+## How it works
 
-## 01　Look back first
+- **Look at approved work first.** If the assistant can access a relevant past deliverable you approved, it opens it before starting. Otherwise, it works from the current request without making you fill out a preference form.
+- **Handle routine decisions.** If choosing the wrong direction would mean substantial rework, the assistant reads the material, recommends an option, and asks you to decide.
+- **Separate one-off edits from standing preferences.** Feedback for the current draft stays there. Feedback for future work of the same kind is saved only where the assistant can store and retrieve it.
+- **Review the result before handing it over.** The assistant opens it as the reader would and fixes anything that’s hard to follow, hard to find, or likely to need rework.
 
-A new assistant can start without a preferences interview. When there’s good work to draw on, read it and understand what made it work before starting this one.
+## Documentation
 
-When two directions lead to genuinely different results, read the material first. Have a recommendation and let the person decide what matters. They shouldn't have to plan every step for you.
+- [Setup and troubleshooting](INSTALL.md#for-english-speaking-agents)
+- [Save, change, or remove a preference](docs/preference-lifecycle.md#english)
+- [Original Codex notes](CODEX_HISTORY_EN.md)
 
-## 02　Correct it once
-
-**“Just change this one.”** Do it this time; leave the standing preference alone.
-
-**“Do it this way for this kind of work.”** Keep the decision somewhere it’ll be found next time.
-
-I don’t need an assistant that sounds like me. I need one that can tell which draft I’d actually use. [Change or remove a preference](docs/preference-lifecycle.md#english)
-
-## 03　Try the handoff
-
-Where will the reader start? What do they need to find? Which part will make them stop? If they still have to rearrange or rewrite the work, it's not ready to hand over.
-
-## Eight working rules
-
-<details>
-<summary>Read the eight in full</summary>
-
-1. Aim for the result the person needs.
-2. Check what matters before making claims.
-3. Look for good work to build on.
-4. Make the decisions that are yours to make.
-5. Review the result as the person who has to use it.
-6. Leave enough behind for work to continue.
-7. Spend effort where it changes the outcome.
-8. Say what moved forward and what still needs attention.
-
-</details>
-
-These rules started in Codex. A personal assistant turns out to need the same judgment. [Original Codex notes](CODEX_HISTORY_EN.md) · [Instructions for assistants](SKILL.md)
-
-**When it works, all you did was ask for the work.**
-
-If it saved you an explanation, come back and leave a Star. If you still had to repeat yourself, [tell me where it got stuck](https://github.com/Cyh29hao/new-eight-honors-skill/issues), without posting private drafts.
-
-[Cyh29hao](https://github.com/Cyh29hao) · [MIT](LICENSE)
+[MIT License](LICENSE)
